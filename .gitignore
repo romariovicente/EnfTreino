@@ -1,0 +1,13 @@
+﻿node_modules/
+dist/
+build/
+target/
+.vite/
+.env
+.env.*
+serviceAccountKey.json
+*firebase-adminsdk*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
