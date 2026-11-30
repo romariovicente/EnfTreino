@@ -1,8 +1,16 @@
-﻿export default function Abertura() {
+export default function Abertura({ aoAvancar }) {
   return (
-    <section>
+    <section className="cartao">
       <h2>EnfTreino — Aprendizagem e Treinamento em Enfermagem</h2>
-      <p>Tela inicial da estrutura do EnfTreino com dados demonstrativos.</p>
+      <p>
+        Ambiente educativo para apoiar o estudo de comunicação segura, listas de verificação, simulações fictícias e revisão de conteúdos.
+      </p>
+      <p className="aviso-educativo" style={{ color: "var(--texto-secundario)", marginTop: "10px" }}>
+        Ferramenta exclusivamente didática. Não substitui aulas, supervisão docente nem protocolos institucionais.
+      </p>
+      <button type="button" className="botao-primario" style={{ marginTop: "16px" }} onClick={aoAvancar}>
+        Continuar para acesso
+      </button>
     </section>
   );
 }
