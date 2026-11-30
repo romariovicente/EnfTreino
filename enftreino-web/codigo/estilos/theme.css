@@ -23,4 +23,100 @@ body {
   background-color: var(--fundo-pagina);
   color: var(--texto-principal);
   line-height: 1.5;
+  padding-bottom: 84px;
+}
+
+.cabecalho-app {
+  background: linear-gradient(135deg, var(--cor-principal-escura), var(--cor-principal));
+  color: #ffffff;
+  padding: 20px 24px;
+}
+
+.aviso-educativo {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--cor-complementar-clara);
+}
+
+.conteiner-principal {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.barra-atalhos-telas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.botao-atalho {
+  background-color: var(--fundo-cartao);
+  color: var(--cor-principal);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-botao);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-atalho.ativo,
+.botao-atalho:hover {
+  background-color: var(--cor-complementar-clara);
+  border-color: var(--cor-complementar);
+  color: var(--cor-principal-escura);
+}
+
+.cartao {
+  background-color: var(--fundo-cartao);
+  border: 1px solid var(--borda-suave);
+  border-radius: var(--raio-cartao);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(15, 76, 92, 0.05);
+}
+
+.botao-primario {
+  background-color: var(--cor-principal);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--raio-botao);
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-principal-escura);
+}
+
+.navegacao-inferior {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--fundo-cartao);
+  border-top: 1px solid var(--borda-suave);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 8px;
+  z-index: 10;
+}
+
+.botao-nav {
+  background: transparent;
+  border: none;
+  color: var(--texto-secundario);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: var(--raio-botao);
+  cursor: pointer;
+}
+
+.botao-nav.ativo {
+  background-color: var(--cor-complementar-clara);
+  color: var(--cor-principal-escura);
 }

@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import "./estilos/theme.css";
 import { DADOS_DEMONSTRATIVOS } from "./dados/demoData";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
@@ -23,17 +23,19 @@ export default function App() {
       setTelaAtual("Comunicação na prática");
     } else if (aba === "Praticar") {
       setTelaAtual("Simulação");
+    } else if (aba === "Progresso") {
+      setTelaAtual("Meu progresso");
     } else {
-      setTelaAtual(aba === "Progresso" ? "Meu progresso" : aba);
+      setTelaAtual(aba);
     }
   }
 
   function renderizarTela() {
     switch (telaAtual) {
       case "Abertura":
-        return <Abertura />;
+        return <Abertura aoAvancar={() => setTelaAtual("Entrar e criar conta")} />;
       case "Entrar e criar conta":
-        return <Acesso />;
+        return <Acesso aoEntrar={() => setTelaAtual("Início")} />;
       case "Comunicação na prática":
         return <Comunicacao />;
       case "Lista de verificação":
@@ -50,32 +52,35 @@ export default function App() {
         return <Perfil />;
       case "Início":
       default:
-        return <Inicio />;
+        return <Inicio aoNavegar={setTelaAtual} />;
     }
   }
 
   return (
-    <main>
-      <header>
+    <div>
+      <header className="cabecalho-app">
         <h1>EnfTreino</h1>
-        <p>{DADOS_DEMONSTRATIVOS.avisoEducativo}</p>
+        <p className="aviso-educativo">{DADOS_DEMONSTRATIVOS.avisoEducativo}</p>
       </header>
 
-      <div>
-        {DADOS_DEMONSTRATIVOS.telas.map((nomeTela) => (
-          <button
-            key={nomeTela}
-            type="button"
-            onClick={() => setTelaAtual(nomeTela)}
-          >
-            {nomeTela}
-          </button>
-        ))}
-      </div>
+      <main className="conteiner-principal">
+        <div className="barra-atalhos-telas">
+          {DADOS_DEMONSTRATIVOS.telas.map((nomeTela) => (
+            <button
+              key={nomeTela}
+              type="button"
+              className={`botao-atalho ${telaAtual === nomeTela ? "ativo" : ""}`}
+              onClick={() => setTelaAtual(nomeTela)}
+            >
+              {nomeTela}
+            </button>
+          ))}
+        </div>
 
-      {renderizarTela()}
+        {renderizarTela()}
+      </main>
 
       <NavegacaoInferior abaAtiva={abaInferior} aoSelecionar={aoSelecionarAba} />
-    </main>
+    </div>
   );
 }
