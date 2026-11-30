@@ -1,0 +1,26 @@
+:root {
+  --cor-principal: #0f4c5c;
+  --cor-principal-escura: #09323d;
+  --cor-complementar: #14b8a6;
+  --cor-complementar-clara: #ccfbf1;
+  --fundo-pagina: #f8fafc;
+  --fundo-cartao: #ffffff;
+  --texto-principal: #0f172a;
+  --texto-secundario: #475569;
+  --borda-suave: #e2e8f0;
+  --raio-cartao: 16px;
+  --raio-botao: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fundo-pagina);
+  color: var(--texto-principal);
+  line-height: 1.5;
+}
