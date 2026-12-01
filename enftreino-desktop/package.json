@@ -2,6 +2,9 @@
   "name": "enftreino-desktop",
   "version": "0.1.0",
   "private": true,
-  "description": "Modulo desktop educativo demonstrativo do EnfTreino",
-  "main": "recursos/conteudoDesktop.js"
+  "description": "Módulo desktop educativo demonstrativo do EnfTreino (cenários fictícios).",
+  "main": "servicos/desktopServico.js",
+  "scripts": {
+    "verificar:conteudo": "node -e \"import('./servicos/desktopServico.js').then(m => console.log(m.obterResumoDesktopDemonstrativo())).catch(e => { console.error(e); process.exit(1); })\""
+  }
 }
