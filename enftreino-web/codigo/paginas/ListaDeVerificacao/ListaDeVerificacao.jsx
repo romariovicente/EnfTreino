@@ -1,15 +1,17 @@
-import { useState } from "react";
-
-const ITENS_INICIAIS = [
-  "Identificação e localização do leito (cenário fictício)",
-  "Alterações relevantes observadas no plantão",
-  "Cuidados e orientações realizados",
-  "Pendências para acompanhamento da equipe",
-  "Esclarecimento de dúvidas antes de encerrar"
-];
+import { useEffect, useState } from "react";
+import {
+  carregarChecklistMarcado,
+  obterChecklistPlantao,
+  salvarChecklistMarcado
+} from "../../servicos/treinoServico";
 
 export default function ListaDeVerificacao() {
-  const [marcados, setMarcados] = useState([]);
+  const itens = obterChecklistPlantao();
+  const [marcados, setMarcados] = useState(() => carregarChecklistMarcado());
+
+  useEffect(() => {
+    salvarChecklistMarcado(marcados);
+  }, [marcados]);
 
   function alternarItem(item) {
     setMarcados((atual) =>
@@ -20,10 +22,12 @@ export default function ListaDeVerificacao() {
   return (
     <section className="cartao">
       <h2>Lista de verificação — Passagem de plantão</h2>
-      <p>Conferência educativa com dados demonstrativos: <strong>{marcados.length} de {ITENS_INICIAIS.length}</strong> itens marcados.</p>
+      <p>
+        Conferência educativa com dados demonstrativos: <strong>{marcados.length} de {itens.length}</strong> itens marcados.
+      </p>
 
       <ul style={{ listStyle: "none", marginTop: "14px", display: "grid", gap: "10px" }}>
-        {ITENS_INICIAIS.map((item) => (
+        {itens.map((item) => (
           <li key={item}>
             <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}>
               <input
@@ -36,6 +40,17 @@ export default function ListaDeVerificacao() {
           </li>
         ))}
       </ul>
+
+      {marcados.length > 0 && (
+        <button
+          type="button"
+          className="botao-atalho"
+          style={{ marginTop: "14px" }}
+          onClick={() => setMarcados([])}
+        >
+          Limpar marcações
+        </button>
+      )}
     </section>
   );
 }

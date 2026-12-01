@@ -1,20 +1,16 @@
 import { useState } from "react";
-
-const ITENS_FAVORITOS = [
-  { id: 1, titulo: "Comunicação clara na equipe", categoria: "Dicas" },
-  { id: 2, titulo: "Passagem de plantão — Conferência inicial", categoria: "Checklists" },
-  { id: 3, titulo: "Cenário fictício: Informação incompleta", categoria: "Simulações" }
-];
+import { obterFavoritos } from "../../servicos/treinoServico";
 
 const CATEGORIAS = ["Todos", "Dicas", "Checklists", "Simulações"];
 
 export default function Favoritos() {
+  const itens = obterFavoritos();
   const [filtro, setFiltro] = useState("Todos");
 
   const visiveis =
     filtro === "Todos"
-      ? ITENS_FAVORITOS
-      : ITENS_FAVORITOS.filter((item) => item.categoria === filtro);
+      ? itens
+      : itens.filter((item) => item.categoria === filtro);
 
   return (
     <section className="cartao">

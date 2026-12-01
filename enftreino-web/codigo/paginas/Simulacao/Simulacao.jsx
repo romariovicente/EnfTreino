@@ -1,16 +1,12 @@
 import { useState } from "react";
-
-const OPCOES = [
-  { id: "A", texto: "Presumir que a informação está completa.", correta: false },
-  { id: "B", texto: "Solicitar esclarecimentos objetivos de forma respeitosa.", correta: true },
-  { id: "C", texto: "Deixar para perguntar apenas no dia seguinte.", correta: false }
-];
+import { obterOpcoesSimulacao } from "../../servicos/treinoServico";
 
 export default function Simulacao() {
+  const opcoes = obterOpcoesSimulacao();
   const [escolha, setEscolha] = useState("");
   const [confirmada, setConfirmada] = useState(false);
 
-  const opcaoSelecionada = OPCOES.find((o) => o.id === escolha);
+  const opcaoSelecionada = opcoes.find((o) => o.id === escolha);
 
   return (
     <section className="cartao">
@@ -20,7 +16,7 @@ export default function Simulacao() {
       </p>
 
       <div style={{ display: "grid", gap: "10px", marginTop: "14px" }}>
-        {OPCOES.map((opcao) => (
+        {opcoes.map((opcao) => (
           <label
             key={opcao.id}
             style={{

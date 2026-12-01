@@ -1,33 +1,14 @@
 import { useState } from "react";
-
-const PERGUNTAS = [
-  {
-    enunciado: "Qual atitude apoia uma comunicação mais clara durante a passagem de plantão?",
-    opcoes: [
-      "Confirmar os pontos principais e esclarecer dúvidas imediatamente.",
-      "Resumir sem citar pendências relevantes.",
-      "Assumir que tudo ficou subentendido sem perguntar."
-    ],
-    correta: 0
-  },
-  {
-    enunciado: "Qual é a finalidade educativa das simulações no EnfTreino?",
-    opcoes: [
-      "Utilizar cenários e personagens fictícios para treinar tomada de decisão.",
-      "Substituir a orientação presencial dos professores.",
-      "Armazenar dados reais de pacientes."
-    ],
-    correta: 0
-  }
-];
+import { obterPerguntasQuestionario } from "../../servicos/treinoServico";
 
 export default function Questionario() {
+  const perguntas = obterPerguntasQuestionario();
   const [indice, setIndice] = useState(0);
   const [selecionada, setSelecionada] = useState(null);
   const [acertos, setAcertos] = useState(0);
   const [concluido, setConcluido] = useState(false);
 
-  const atual = PERGUNTAS[indice];
+  const atual = perguntas[indice];
 
   function avancar() {
     if (selecionada === null) return;
@@ -35,7 +16,7 @@ export default function Questionario() {
     setAcertos(proximoAcertos);
     setSelecionada(null);
 
-    if (indice + 1 < PERGUNTAS.length) {
+    if (indice + 1 < perguntas.length) {
       setIndice(indice + 1);
     } else {
       setConcluido(true);
@@ -55,7 +36,7 @@ export default function Questionario() {
       {!concluido ? (
         <>
           <p>
-            Pergunta {indice + 1} de {PERGUNTAS.length}
+            Pergunta {indice + 1} de {perguntas.length}
           </p>
           <h3 style={{ marginTop: "10px" }}>{atual.enunciado}</h3>
 
@@ -90,13 +71,13 @@ export default function Questionario() {
             disabled={selecionada === null}
             onClick={avancar}
           >
-            {indice + 1 < PERGUNTAS.length ? "Próxima pergunta" : "Concluir questionário"}
+            {indice + 1 < perguntas.length ? "Próxima pergunta" : "Concluir questionário"}
           </button>
         </>
       ) : (
         <div style={{ marginTop: "10px" }}>
           <p>
-            Resultado demonstrativo: você acertou <strong>{acertos}</strong> de <strong>{PERGUNTAS.length}</strong> perguntas.
+            Resultado demonstrativo: você acertou <strong>{acertos}</strong> de <strong>{perguntas.length}</strong> perguntas.
           </p>
           <button type="button" className="botao-primario" style={{ marginTop: "12px" }} onClick={reiniciar}>
             Refazer questionário
