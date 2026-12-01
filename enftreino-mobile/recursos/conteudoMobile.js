@@ -1,7 +1,9 @@
+export const AVISO_EDUCATIVO_MOBILE =
+  "Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.";
+
 export const DADOS_MOBILE_DEMONSTRATIVOS = {
   tituloApp: "EnfTreino Mobile",
-  avisoEducativo:
-    "Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.",
+  avisoEducativo: AVISO_EDUCATIVO_MOBILE,
   telasPrincipais: [
     "Início",
     "Comunicação na prática",
