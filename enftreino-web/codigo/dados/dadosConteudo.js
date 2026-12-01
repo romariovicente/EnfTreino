@@ -17,9 +17,9 @@ export const TELAS_ENFTREINO = [
 export const ESTUDANTE_DEMONSTRATIVO = {
   nome: "Estudante Demonstrativo (Fictício)",
   turma: "Turma Demonstrativa — Cenário Educativo",
-  atividadesConcluidas: 3,
+  atividadesConcluidas: 4,
   totalAtividades: 6,
-  pontuacao: 180
+  pontuacao: 240
 };
 
 export const DADOS_DEMONSTRATIVOS = {
@@ -28,7 +28,7 @@ export const DADOS_DEMONSTRATIVOS = {
   telas: TELAS_ENFTREINO,
   resumoInicial:
     "Plataforma educativa demonstrativa com cenários fictícios para apoiar o estudo e o treinamento em enfermagem.",
-  estudante: ESTUDANTE_DEMONSTRATIVO
+  estudante: ESTUDANTE_DEMONSTRATATIVO
 };
 
 export const LISTA_VERIFICACAO_PLANTAO = [
@@ -36,7 +36,8 @@ export const LISTA_VERIFICACAO_PLANTAO = [
   "Alterações relevantes observadas no plantão",
   "Cuidados e orientações realizados",
   "Pendências para acompanhamento da equipe",
-  "Esclarecimento de dúvidas antes de encerrar"
+  "Esclarecimento de dúvidas antes de encerrar",
+  "Confirmação de registros demonstrativos pendentes"
 ];
 
 export const OPCOES_SIMULACAO_PLANTAO = [
@@ -54,6 +55,15 @@ export const PERGUNTAS_QUESTIONARIO = [
       "Assumir que tudo ficou subentendido sem perguntar."
     ],
     correta: 0
+  },
+  {
+    enunciado: "Em um cenário demonstrativo de estudo, qual é a função das simulações do EnfTreino?",
+    opcoes: [
+      "Substituir a supervisão docente e os protocolos reais da instituição.",
+      "Apoiar a reflexão e o treino de raciocínio em ambiente educativo fictício.",
+      "Emitir diagnósticos ou condutas clínicas para casos reais."
+    ],
+    correta: 1
   }
 ];
 
@@ -67,5 +77,10 @@ export const ITENS_FAVORITOS_INICIAIS = [
     id: "fav-checklist-plantao",
     titulo: "Lista de verificação de encerramento de plantão",
     categoria: "Lista de verificação"
+  },
+  {
+    id: "fav-questionario-boas-praticas",
+    titulo: "Boas práticas de comunicação em estudo demonstrativo",
+    categoria: "Questionário"
   }
 ];
