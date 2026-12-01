@@ -2,6 +2,7 @@
   "name": "enftreino-desktop",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Módulo desktop educativo demonstrativo do EnfTreino (cenários fictícios).",
   "main": "servicos/desktopServico.js",
   "scripts": {
