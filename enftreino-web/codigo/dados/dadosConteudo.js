@@ -1,3 +1,36 @@
+export const AVISO_EDUCATIVO =
+  "Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.";
+
+export const TELAS_ENFTREINO = [
+  "Abertura",
+  "Início",
+  "Comunicação na prática",
+  "Lista de verificação",
+  "Simulação",
+  "Questionário",
+  "Meu progresso",
+  "Favoritos",
+  "Perfil",
+  "Sobre o projeto"
+];
+
+export const ESTUDANTE_DEMONSTRATIVO = {
+  nome: "Estudante Demonstrativo (Fictício)",
+  turma: "Turma Demonstrativa — Cenário Educativo",
+  atividadesConcluidas: 3,
+  totalAtividades: 6,
+  pontuacao: 180
+};
+
+export const DADOS_DEMONSTRATIVOS = {
+  nomeApp: "EnfTreino",
+  avisoEducativo: AVISO_EDUCATIVO,
+  telas: TELAS_ENFTREINO,
+  resumoInicial:
+    "Plataforma educativa demonstrativa com cenários fictícios para apoiar o estudo e o treinamento em enfermagem.",
+  estudante: ESTUDANTE_DEMONSTRATIVO
+};
+
 export const LISTA_VERIFICACAO_PLANTAO = [
   "Identificação e localização do leito (cenário fictício)",
   "Alterações relevantes observadas no plantão",
@@ -21,20 +54,18 @@ export const PERGUNTAS_QUESTIONARIO = [
       "Assumir que tudo ficou subentendido sem perguntar."
     ],
     correta: 0
-  },
-  {
-    enunciado: "Qual é a finalidade educativa das simulações no EnfTreino?",
-    opcoes: [
-      "Utilizar cenários e personagens fictícios para treinar tomada de decisão.",
-      "Substituir a orientação presencial dos professores.",
-      "Armazenar dados reais de pacientes."
-    ],
-    correta: 0
   }
 ];
 
 export const ITENS_FAVORITOS_INICIAIS = [
-  { id: 1, titulo: "Comunicação clara na equipe", categoria: "Dicas" },
-  { id: 2, titulo: "Passagem de plantão — Conferência inicial", categoria: "Checklists" },
-  { id: 3, titulo: "Cenário fictício: Informação incompleta", categoria: "Simulações" }
+  {
+    id: "fav-comunicacao-plantao",
+    titulo: "Comunicação clara na passagem de plantão (cenário fictício)",
+    categoria: "Comunicação na prática"
+  },
+  {
+    id: "fav-checklist-plantao",
+    titulo: "Lista de verificação de encerramento de plantão",
+    categoria: "Lista de verificação"
+  }
 ];

@@ -1,7 +1,5 @@
-import { useState } from "react";
-import "./estilos/theme.css";
-import { DADOS_DEMONSTRATIVOS } from "./dados/demoData";
-import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
+import React, { useState } from "react";
+import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
 import Abertura from "./paginas/Abertura/Abertura";
 import Acesso from "./paginas/Acesso/Acesso";
 import Inicio from "./paginas/Inicio/Inicio";
@@ -12,6 +10,7 @@ import Questionario from "./paginas/Questionario/Questionario";
 import Progresso from "./paginas/Progresso/Progresso";
 import Favoritos from "./paginas/Favoritos/Favoritos";
 import Perfil from "./paginas/Perfil/Perfil";
+import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
 
 export default function App() {
   const [telaAtual, setTelaAtual] = useState("Início");
@@ -19,9 +18,7 @@ export default function App() {
 
   function aoSelecionarAba(aba) {
     setAbaInferior(aba);
-    if (aba === "Aprender") {
-      setTelaAtual("Comunicação na prática");
-    } else if (aba === "Praticar") {
+    if (aba === "Praticar") {
       setTelaAtual("Simulação");
     } else if (aba === "Progresso") {
       setTelaAtual("Meu progresso");
@@ -33,23 +30,23 @@ export default function App() {
   function renderizarTela() {
     switch (telaAtual) {
       case "Abertura":
-        return <Abertura aoAvancar={() => setTelaAtual("Entrar e criar conta")} />;
-      case "Entrar e criar conta":
-        return <Acesso aoEntrar={() => setTelaAtual("Início")} />;
+        return <Abertura aoNavegar={setTelaAtual} />;
+      case "Acesso":
+        return <Acesso aoNavegar={setTelaAtual} />;
       case "Comunicação na prática":
-        return <Comunicacao />;
+        return <Comunicacao aoNavegar={setTelaAtual} />;
       case "Lista de verificação":
-        return <ListaDeVerificacao />;
+        return <ListaDeVerificacao aoNavegar={setTelaAtual} />;
       case "Simulação":
-        return <Simulacao />;
+        return <Simulacao aoNavegar={setTelaAtual} />;
       case "Questionário":
-        return <Questionario />;
+        return <Questionario aoNavegar={setTelaAtual} />;
       case "Meu progresso":
-        return <Progresso />;
+        return <Progresso aoNavegar={setTelaAtual} />;
       case "Favoritos":
-        return <Favoritos />;
+        return <Favoritos aoNavegar={setTelaAtual} />;
       case "Perfil":
-        return <Perfil />;
+        return <Perfil aoNavegar={setTelaAtual} />;
       case "Início":
       default:
         return <Inicio aoNavegar={setTelaAtual} />;
@@ -59,11 +56,11 @@ export default function App() {
   return (
     <div>
       <header className="cabecalho-app">
-        <h1>EnfTreino</h1>
+        <h1>{DADOS_DEMONSTRATIVOS.nomeApp}</h1>
         <p className="aviso-educativo">{DADOS_DEMONSTRATIVOS.avisoEducativo}</p>
       </header>
 
-      <main className="conteiner-principal">
+      <main className="container-principal">
         <div className="barra-atalhos-telas">
           {DADOS_DEMONSTRATIVOS.telas.map((nomeTela) => (
             <button

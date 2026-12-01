@@ -1,30 +1,19 @@
-import { useState } from "react";
-import { DADOS_DEMONSTRATIVOS } from "../../dados/demoData";
+import React from "react";
+import { DADOS_DEMONSTRATIVOS } from "../../dados/dadosConteudo";
 
-export default function Perfil() {
+export default function Perfil({ aoNavegar }) {
   const { estudante, avisoEducativo } = DADOS_DEMONSTRATIVOS;
-  const [notificacoesAtivas, setNotificacoesAtivas] = useState(true);
 
   return (
     <section className="cartao">
-      <h2>Meu perfil</h2>
-      <p><strong>Nome:</strong> {estudante.nome}</p>
-      <p><strong>Perfil educativo:</strong> {estudante.perfil}</p>
-
-      <div style={{ marginTop: "14px" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}>
-          <input
-            type="checkbox"
-            checked={notificacoesAtivas}
-            onChange={(e) => setNotificacoesAtivas(e.target.checked)}
-          />
-          <span>Lembretes educativos de estudo (demonstração)</span>
-        </label>
-      </div>
-
-      <p className="aviso-educativo" style={{ color: "var(--texto-secundario)", marginTop: "16px" }}>
-        {avisoEducativo}
-      </p>
+      <h2>Perfil demonstrativo</h2>
+      <p><strong>Perfil:</strong> {estudante.nome}</p>
+      <p><strong>Contexto:</strong> {estudante.turma}</p>
+      <p><strong>Pontuação fictícia:</strong> {estudante.pontuacao} pontos</p>
+      <p className="aviso-educativo">{avisoEducativo}</p>
+      <button type="button" className="botao-secundario" onClick={() => aoNavegar?.("Início")}>
+        Voltar ao início
+      </button>
     </section>
   );
 }
