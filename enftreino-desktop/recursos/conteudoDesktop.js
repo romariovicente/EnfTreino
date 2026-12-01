@@ -1,7 +1,9 @@
+export const AVISO_EDUCATIVO_DESKTOP =
+  "Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.";
+
 export const DADOS_DESKTOP_DEMONSTRATIVOS = {
   tituloAplicacao: "EnfTreino Desktop",
-  avisoEducativo:
-    "Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.",
+  avisoEducativo: AVISO_EDUCATIVO_DESKTOP,
   secoesDisponiveis: [
     "Início",
     "Comunicação na prática",
