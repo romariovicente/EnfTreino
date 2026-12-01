@@ -1,0 +1,7 @@
+{
+  "name": "enftreino-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Modulo movel educativo demonstrativo do EnfTreino",
+  "main": "app/AppMobile.js"
+}
