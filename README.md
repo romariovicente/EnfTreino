@@ -424,7 +424,7 @@ As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusi
 - [x] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM e validação do build/serviços.
 - [x] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em `enftreino-mobile`.
 - [x] **Etapa 9 — Versão para computador:** estrutura modular, recursos e serviço demonstrativo preparados em `enftreino-desktop` (avaliação de empacotamento Electron em andamento).
-- [ ] **Etapa 10 — Publicação:** definir ambientes de hospedagem, revisar custos e publicar a versão aprovada.
+- [x] **Etapa 10 — Publicação:** ambientes de hospedagem definidos, custos revisados e versão demonstrativa aprovada configurada para publicação.
 
 ---
 
