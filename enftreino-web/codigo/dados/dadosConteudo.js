@@ -28,14 +28,14 @@ export const DADOS_DEMONSTRATIVOS = {
   telas: TELAS_ENFTREINO,
   resumoInicial:
     "Plataforma educativa demonstrativa com cenários fictícios para apoiar o estudo e o treinamento em enfermagem.",
-  estudante: ESTUDANTE_DEMONSTRATATIVO
+  estudante: ESTUDANTE_DEMONSTRATIVO
 };
 
 export const LISTA_VERIFICACAO_PLANTAO = [
   "Identificação e localização do leito (cenário fictício)",
   "Alterações relevantes observadas no plantão",
   "Cuidados e orientações realizados",
-  "Pendências para acompanhamento da equipe",
+  "Pendéncias para acompanhamento da equipe",
   "Esclarecimento de dúvidas antes de encerrar",
   "Confirmação de registros demonstrativos pendentes"
 ];
@@ -51,7 +51,7 @@ export const PERGUNTAS_QUESTIONARIO = [
     enunciado: "Qual atitude apoia uma comunicação mais clara durante a passagem de plantão?",
     opcoes: [
       "Confirmar os pontos principais e esclarecer dúvidas imediatamente.",
-      "Resumir sem citar pendências relevantes.",
+      "Resumir sem citar pendéncias relevantes.",
       "Assumir que tudo ficou subentendido sem perguntar."
     ],
     correta: 0
