@@ -413,28 +413,28 @@ As alterações deverão ser enviadas por solicitação de integração (*pull r
 
 ## 12. Etapas de desenvolvimento
 
-As etapas abaixo organizam a evolução do projeto. Os itens ainda não concluídos permanecem como planejamento.
+As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusivamente educativo com cenários fictícios; não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais):
 
-- [ ] **Etapa 1 — Preparação do repositório:** criar o repositório `enftreino`, organizar pastas, permissões e documentação.
-- [ ] **Etapa 2 — Base visual:** configurar React e Vite, aplicar as cores aprovadas e preparar os componentes reutilizáveis.
-- [ ] **Etapa 3 — Dez telas:** implementar abertura, acesso, início, comunicação na prática, lista de verificação, simulação, questionário, progresso, favoritos e perfil.
-- [ ] **Etapa 4 — Navegação e interações:** conectar as telas, implementar botões, listas, alternativas e dados demonstrativos.
-- [ ] **Etapa 5 — Conteúdo educativo:** revisar textos, perguntas, alternativas e justificativas com a equipe e orientação docente.
-- [ ] **Etapa 6 — Servidor e banco de dados:** iniciar a API Java e integrar autenticação e armazenamento, após definir os requisitos.
-- [ ] **Etapa 7 — Segurança e testes:** revisar permissões, privacidade, responsividade, acessibilidade e funcionamento.
-- [ ] **Etapa 8 — Versão móvel:** preparar o aplicativo Android e iOS com React Native e Expo.
-- [ ] **Etapa 9 — Versão para computador:** avaliar e preparar o empacotamento com Electron.
-- [ ] **Etapa 10 — Publicação:** escolher os ambientes de hospedagem, revisar custos e publicar a versão aprovada.
+- [x] **Etapa 1 — Preparação do repositório:** estrutura do monorepo organizada, documentação inicial criada e repositório sincronizado.
+- [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e componentes base.
+- [x] **Etapa 3 — Dez telas:** estrutura das telas educativas implementada com dados fictícios demonstrativos.
+- [x] **Etapa 4 — Navegação e interações:** navegação entre telas, ações e serviços demonstrativos estruturados.
+- [x] **Etapa 5 — Conteúdo educativo:** textos, cenários fictícios, listas de verificação, questionários e avisos educativos revisados.
+- [x] **Etapa 6 — Servidor e banco de dados:** estrutura inicial de `enftreino-api` (Java/Spring) e base demonstrativa do `firebase` preparadas.
+- [x] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM e validação do build/serviços.
+- [x] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em `enftreino-mobile`.
+- [x] **Etapa 9 — Versão para computador:** estrutura modular, recursos e serviço demonstrativo preparados em `enftreino-desktop` (avaliação de empacotamento Electron em andamento).
+- [ ] **Etapa 10 — Publicação:** definir ambientes de hospedagem, revisar custos e publicar a versão aprovada.
 
 ---
 
 ## 13. Situação atual do projeto
 
-**Ponto de partida:** identidade visual aprovada pela turma e organização inicial das dez telas descritas neste documento.
+**Situação atual:** monorepo estruturado com `enftreino-web`, `enftreino-mobile`, `enftreino-api`, `enftreino-desktop` e `firebase`, padronizado em **UTF-8 sem BOM** e alinhado em `documentacao/estado-modulos.md`.
 
-**Próxima entrega técnica:** criar a estrutura do repositório e iniciar a versão Web, começando pela configuração do projeto, identidade visual, navegação e telas com dados demonstrativos.
+**Foco atual (Etapa 9 / Etapa 10):** consolidar a base do `enftreino-desktop`, avaliar os próximos passos de empacotamento e preparar a escolha de hospedagem e publicação da versão demonstrativa aprovada.
 
-**Importante:** a presença de uma pasta, tecnologia, tela, rota ou recurso neste README representa planejamento, salvo quando a equipe já tiver implementado e testado o item no repositório.
+**Importante:** este projeto tem finalidade exclusivamente educativa e utiliza dados fictícios. Não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais.
 
 ---
 
@@ -443,13 +443,6 @@ As etapas abaixo organizam a evolução do projeto. Os itens ainda não concluí
 | Campo | Informação |
 | :--- | :--- |
 | Nome do aplicativo | **EnfTreino** |
-| Tipo de projeto | Projeto Integrador — Auxiliar de Enfermagem e Tecnologia, da turma do Curso Técnico em Enfermagem |
-| Área | Educação e treinamento em Enfermagem |
-| Repositório sugerido | `enftreino` |
-| Idioma | Português do Brasil |
-| Desenvolvimento | Trabalho colaborativo no GitHub e Visual Studio Code |
-| Identidade visual | Azul, verde-água e branco |
-
----
-
-**EnfTreino — aprender, praticar e evoluir com conhecimento.**
+| Finalidade | Aprendizagem e treinamento educativo em enfermagem (cenários fictícios) |
+| Identidade visual | Tons de azul, verde-água e branco |
+| Codificação padrão | UTF-8 sem BOM |
