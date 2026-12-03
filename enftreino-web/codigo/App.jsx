@@ -10,6 +10,7 @@ import Questionario from "./paginas/Questionario/Questionario";
 import Progresso from "./paginas/Progresso/Progresso";
 import Favoritos from "./paginas/Favoritos/Favoritos";
 import Perfil from "./paginas/Perfil/Perfil";
+import SobreProjeto from "./paginas/SobreProjeto/SobreProjeto";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
 
 export default function App() {
@@ -47,6 +48,8 @@ export default function App() {
         return <Favoritos aoNavegar={setTelaAtual} />;
       case "Perfil":
         return <Perfil aoNavegar={setTelaAtual} />;
+      case "Sobre o projeto":
+        return <SobreProjeto aoNavegar={setTelaAtual} />;
       case "Início":
       default:
         return <Inicio aoNavegar={setTelaAtual} />;
@@ -66,7 +69,7 @@ export default function App() {
             <button
               key={nomeTela}
               type="button"
-              className={`botao-atalho ${telaAtual === nomeTela ? "ativo" : ""}`}
+              className={["botao-atalho", telaAtual === nomeTela ? "ativo" : ""].filter(Boolean).join(" ")}
               onClick={() => setTelaAtual(nomeTela)}
             >
               {nomeTela}
