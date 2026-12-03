@@ -416,33 +416,22 @@ As alterações deverão ser enviadas por solicitação de integração (*pull r
 As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusivamente educativo com cenários fictícios; não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais):
 
 - [x] **Etapa 1 — Preparação do repositório:** estrutura do monorepo organizada, documentação inicial criada e repositório sincronizado.
-- [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e componentes base.
-- [x] **Etapa 3 — Dez telas:** estrutura das telas educativas implementada com dados fictícios demonstrativos.
-- [x] **Etapa 4 — Navegação e interações:** navegação entre telas, ações e serviços demonstrativos estruturados.
+- [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e 	heme.css aplicado.
+- [x] **Etapa 3 — Telas educativas:** telas demonstrativas implementadas com dados fictícios e aviso educativo.
+- [x] **Etapa 4 — Navegação e interações:** fluxo de navegação, filtros de favoritos, lista de verificação, simulaçção, questionário e tela *Sobre o projeto* alinhados.
 - [x] **Etapa 5 — Conteúdo educativo:** textos, cenários fictícios, listas de verificação, questionários e avisos educativos revisados.
-- [x] **Etapa 6 — Servidor e banco de dados:** estrutura inicial de `enftreino-api` (Java/Spring) e base demonstrativa do `firebase` preparadas.
-- [x] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM e validação do build/serviços.
-- [x] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em `enftreino-mobile`.
-- [x] **Etapa 9 — Versão para computador:** estrutura modular, recursos e serviço demonstrativo preparados em `enftreino-desktop` (avaliação de empacotamento Electron em andamento).
-- [x] **Etapa 10 — Publicação:** ambientes de hospedagem definidos, custos revisados e versão demonstrativa aprovada configurada para publicação.
+- [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de enftreino-api e irebase iniciada; implementação completa de API, autenticação e persisténcia pendente.
+- [ ] **Etapa 7 — Segurançãa e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM e build web validados; suíte de testes automatizados pendente.
+- [ ] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em enftreino-mobile; aplicação React Native/Expo pendente.
+- [ ] **Etapa 9 — Versão para computador:** estrutura e serviço demonstrativo preparados em enftreino-desktop; empacotamento Electron pendente.
+- [x] **Etapa 10 — Publicação:** versão demonstrativa Web publicada em https://romariovicente.github.io/EnfTreino/ via GitHub Actions e validada no navegador.
 
 ---
 
 ## 13. Situação atual do projeto
 
-**Situação atual:** monorepo estruturado com `enftreino-web`, `enftreino-mobile`, `enftreino-api`, `enftreino-desktop` e `firebase`, padronizado em **UTF-8 sem BOM** e alinhado em `documentacao/estado-modulos.md`.
+**Situação atual:** versão Web demonstrativa publicada e funcional em https://romariovicente.github.io/EnfTreino/, com monorepo estruturado (enftreino-web, enftreino-mobile, enftreino-api, enftreino-desktop e irebase), padronizado em **UTF-8 sem BOM** e alinhado em documentacao/estado-modulos.md.
 
-**Foco atual (Etapa 9 / Etapa 10):** consolidar a base do `enftreino-desktop`, avaliar os próximos passos de empacotamento e preparar a escolha de hospedagem e publicação da versão demonstrativa aprovada.
+**Foco atual:** manter a versão Web estável e avançãr nas etapas pendentes (testes automatizados, API/Firebase e expansão de mobile/desktop).
 
 **Importante:** este projeto tem finalidade exclusivamente educativa e utiliza dados fictícios. Não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais.
-
----
-
-## 14. Identificação do projeto
-
-| Campo | Informação |
-| :--- | :--- |
-| Nome do aplicativo | **EnfTreino** |
-| Finalidade | Aprendizagem e treinamento educativo em enfermagem (cenários fictícios) |
-| Identidade visual | Tons de azul, verde-água e branco |
-| Codificação padrão | UTF-8 sem BOM |
