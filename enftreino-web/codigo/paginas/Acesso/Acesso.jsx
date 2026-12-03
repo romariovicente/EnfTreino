@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function Acesso({ aoEntrar }) {
+export default function Acesso({ aoNavegar, aoEntrar }) {
   const [modo, setModo] = useState("entrar");
   const [email, setEmail] = useState("");
   const [mensagem, setMensagem] = useState("");
@@ -12,7 +12,9 @@ export default function Acesso({ aoEntrar }) {
         ? "Sessão demonstrativa iniciada com dados fictícios."
         : "Cadastro demonstrativo registado localmente para fins educativos."
     );
-    if (aoEntrar) {
+    if (aoNavegar) {
+      aoNavegar("Início");
+    } else if (aoEntrar) {
       aoEntrar();
     }
   }
@@ -25,14 +27,14 @@ export default function Acesso({ aoEntrar }) {
       <div style={{ display: "flex", gap: "8px", marginTop: "12px", marginBottom: "14px" }}>
         <button
           type="button"
-          className={`botao-atalho ${modo === "entrar" ? "ativo" : ""}`}
+          className={["botao-atalho", modo === "entrar" ? "ativo" : ""].filter(Boolean).join(" ")}
           onClick={() => setModo("entrar")}
         >
           Entrar
         </button>
         <button
           type="button"
-          className={`botao-atalho ${modo === "criar" ? "ativo" : ""}`}
+          className={["botao-secundario", modo === "criar" ? "ativo" : ""].filter(Boolean).join(" ")}
           onClick={() => setModo("criar")}
         >
           Criar conta

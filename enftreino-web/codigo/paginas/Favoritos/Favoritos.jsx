@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { obterFavoritos } from "../../servicos/treinoServico";
 
-const CATEGORIAS = ["Todos", "Dicas", "Checklists", "Simulações"];
+const CATEGORIAS = [
+  "Todos",
+  "Comunicação na prática",
+  "Lista de verificação",
+  "Questionário"
+];
 
 export default function Favoritos() {
   const itens = obterFavoritos();
@@ -22,7 +27,7 @@ export default function Favoritos() {
           <button
             key={cat}
             type="button"
-            className={`botao-atalho ${filtro === cat ? "ativo" : ""}`}
+            className={["botao-atalho", filtro === cat ? "ativo" : ""].filter(Boolean).join(" ")}
             onClick={() => setFiltro(cat)}
           >
             {cat}

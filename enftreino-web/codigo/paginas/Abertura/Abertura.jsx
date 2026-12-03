@@ -1,4 +1,12 @@
-export default function Abertura({ aoAvancar }) {
+export default function Abertura({ aoNavegar, aoAvancar }) {
+  function irParaAcesso() {
+    if (aoNavegar) {
+      aoNavegar("Acesso");
+    } else if (aoAvancar) {
+      aoAvancar();
+    }
+  }
+
   return (
     <section className="cartao">
       <h2>EnfTreino — Aprendizagem e Treinamento em Enfermagem</h2>
@@ -8,7 +16,7 @@ export default function Abertura({ aoAvancar }) {
       <p className="aviso-educativo" style={{ color: "var(--texto-secundario)", marginTop: "10px" }}>
         Ferramenta exclusivamente didática. Não substitui aulas, supervisão docente nem protocolos institucionais.
       </p>
-      <button type="button" className="botao-primario" style={{ marginTop: "16px" }} onClick={aoAvancar}>
+      <button type="button" className="botao-primario" style={{ marginTop: "16px" }} onClick={irParaAcesso}>
         Continuar para acesso
       </button>
     </section>

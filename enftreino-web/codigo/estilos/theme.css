@@ -1,13 +1,14 @@
 :root {
   --cor-principal: #0f4c5c;
   --cor-principal-escura: #09323d;
+  --cor-azul-apoio: #1d4ed8;
   --cor-complementar: #14b8a6;
   --cor-complementar-clara: #ccfbf1;
   --fundo-pagina: #f8fafc;
   --fundo-cartao: #ffffff;
   --texto-principal: #0f172a;
   --texto-secundario: #475569;
-  --borda-suave: #e2e8f0;
+  --borda-suave: #cbd5e1;
   --raio-cartao: 16px;
   --raio-botao: 12px;
 }
@@ -38,6 +39,7 @@ body {
   color: var(--cor-complementar-clara);
 }
 
+.container-principal,
 .conteiner-principal {
   max-width: 960px;
   margin: 0 auto;
@@ -75,7 +77,7 @@ body {
   border-radius: var(--raio-cartao);
   padding: 20px;
   margin-bottom: 16px;
-  box-shadow: 0 2px 8px rgba(15, 76, 92, 0.05);
+  box-shadow: 0 2px 8px rgba(15, 76, 92, 0.06);
 }
 
 .botao-primario {
@@ -90,6 +92,21 @@ body {
 
 .botao-primario:hover {
   background-color: var(--cor-principal-escura);
+}
+
+.botao-secundario {
+  background-color: var(--fundo-cartao);
+  color: var(--cor-principal);
+  border: 1px solid var(--cor-complementar);
+  border-radius: var(--raio-botao);
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-complementar-clara);
+  color: var(--cor-principal-escura);
 }
 
 .navegacao-inferior {

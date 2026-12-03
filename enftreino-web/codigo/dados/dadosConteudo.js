@@ -35,7 +35,7 @@ export const LISTA_VERIFICACAO_PLANTAO = [
   "Identificação e localização do leito (cenário fictício)",
   "Alterações relevantes observadas no plantão",
   "Cuidados e orientações realizados",
-  "Pendéncias para acompanhamento da equipe",
+  "Pendências para acompanhamento da equipe",
   "Esclarecimento de dúvidas antes de encerrar",
   "Confirmação de registros demonstrativos pendentes"
 ];
