@@ -1,4 +1,4 @@
-import { obterConfiguracaoInicialMobile } from "./AppMobile";
+import { obterConfiguracaoInicialMobile } from "./AppMobile.js";
 
 export function listarTelasMobile() {
   const { conteudo } = obterConfiguracaoInicialMobile();

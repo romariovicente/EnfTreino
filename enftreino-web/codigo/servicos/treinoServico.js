@@ -3,7 +3,7 @@ import {
   OPCOES_SIMULACAO_PLANTAO,
   PERGUNTAS_QUESTIONARIO,
   ITENS_FAVORITOS_INICIAIS
-} from "../dados/dadosConteudo";
+} from "../dados/dadosConteudo.js";
 
 const CHAVE_CHECKLIST = "enftreino_checklist_demonstrativo";
 
