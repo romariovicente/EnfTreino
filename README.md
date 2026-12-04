@@ -416,22 +416,22 @@ As alterações deverão ser enviadas por solicitação de integração (*pull r
 As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusivamente educativo com cenários fictícios; não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais):
 
 - [x] **Etapa 1 — Preparação do repositório:** estrutura do monorepo organizada, documentação inicial criada e repositório sincronizado.
-- [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e 	heme.css aplicado.
+- [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e `theme.css` aplicado.
 - [x] **Etapa 3 — Telas educativas:** telas demonstrativas implementadas com dados fictícios e aviso educativo.
-- [x] **Etapa 4 — Navegação e interações:** fluxo de navegação, filtros de favoritos, lista de verificação, simulaçção, questionário e tela *Sobre o projeto* alinhados.
+- [x] **Etapa 4 — Navegação e interaçóes:** fluxo de navegação, filtros de favoritos, lista de verificação, simulação, questionário e tela *Sobre o projeto* alinhados.
 - [x] **Etapa 5 — Conteúdo educativo:** textos, cenários fictícios, listas de verificação, questionários e avisos educativos revisados.
-- [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de enftreino-api e irebase iniciada; implementação completa de API, autenticação e persisténcia pendente.
-- [ ] **Etapa 7 — Segurançãa e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM e build web validados; suíte de testes automatizados pendente.
-- [ ] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em enftreino-mobile; aplicação React Native/Expo pendente.
-- [ ] **Etapa 9 — Versão para computador:** estrutura e serviço demonstrativo preparados em enftreino-desktop; empacotamento Electron pendente.
+- [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de `enftreino-api` (incluindo `PoliticaPrivacidadeEducativa`) e `firebase` iniciada; implementação completa de API, autenticação e persistência pendente.
+- [ ] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM, build web validado e testes unitários iniciais adicionados em web, mobile e desktop; cobertura completa de testes pendente.
+- [ ] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em `enftreino-mobile` com `mobileServico.js` e testes unitários; aplicação React Native/Expo ainda não implementada.
+- [ ] **Etapa 9 — Versão para computador:** estrutura, serviço demonstrativo e teste unitário preparados em `enftreino-desktop`; empacotamento Electron ainda não implementado.
 - [x] **Etapa 10 — Publicação:** versão demonstrativa Web publicada em https://romariovicente.github.io/EnfTreino/ via GitHub Actions e validada no navegador.
 
 ---
 
 ## 13. Situação atual do projeto
 
-**Situação atual:** versão Web demonstrativa publicada e funcional em https://romariovicente.github.io/EnfTreino/, com monorepo estruturado (enftreino-web, enftreino-mobile, enftreino-api, enftreino-desktop e irebase), padronizado em **UTF-8 sem BOM** e alinhado em documentacao/estado-modulos.md.
+**Situação atual:** versão Web demonstrativa publicada e funcional em https://romariovicente.github.io/EnfTreino/, com monorepo estruturado (`enftreino-web`, `enftreino-mobile`, `enftreino-api`, `enftreino-desktop` e `firebase`), padronizado em **UTF-8 sem BOM**, com testes unitários iniciais em web, mobile e desktop e alinhado em `documentacao/estado-modulos.md`.
 
-**Foco atual:** manter a versão Web estável e avançãr nas etapas pendentes (testes automatizados, API/Firebase e expansão de mobile/desktop).
+**Foco atual:** manter a versão Web estável e avançar nas etapas pendentes (expansão de testes automatizados, API/Firebase e evolução de mobile/desktop).
 
 **Importante:** este projeto tem finalidade exclusivamente educativa e utiliza dados fictícios. Não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais.
