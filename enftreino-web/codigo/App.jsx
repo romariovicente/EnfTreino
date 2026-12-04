@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
+import { observarUsuario } from "./servicos/authService.js";
 import Abertura from "./paginas/Abertura/Abertura";
 import Acesso from "./paginas/Acesso/Acesso";
 import Inicio from "./paginas/Inicio/Inicio";
@@ -16,6 +17,14 @@ import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior
 export default function App() {
   const [telaAtual, setTelaAtual] = useState("Início");
   const [abaInferior, setAbaInferior] = useState("Início");
+  const [usuario, setUsuario] = useState(null);
+
+  useEffect(() => {
+    const cancelarEscuta = observarUsuario((user) => {
+      setUsuario(user);
+    });
+    return () => cancelarEscuta();
+  }, []);
 
   function aoSelecionarAba(aba) {
     setAbaInferior(aba);
@@ -31,28 +40,28 @@ export default function App() {
   function renderizarTela() {
     switch (telaAtual) {
       case "Abertura":
-        return <Abertura aoNavegar={setTelaAtual} />;
+        return <Abertura aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Acesso":
-        return <Acesso aoNavegar={setTelaAtual} />;
+        return <Acesso aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Comunicação na prática":
-        return <Comunicacao aoNavegar={setTelaAtual} />;
+        return <Comunicacao aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Lista de verificação":
-        return <ListaDeVerificacao aoNavegar={setTelaAtual} />;
+        return <ListaDeVerificacao aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Simulação":
-        return <Simulacao aoNavegar={setTelaAtual} />;
+        return <Simulacao aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Questionário":
-        return <Questionario aoNavegar={setTelaAtual} />;
+        return <Questionario aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Meu progresso":
-        return <Progresso aoNavegar={setTelaAtual} />;
+        return <Progresso aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Favoritos":
-        return <Favoritos aoNavegar={setTelaAtual} />;
+        return <Favoritos aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Perfil":
-        return <Perfil aoNavegar={setTelaAtual} />;
+        return <Perfil aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Sobre o projeto":
-        return <SobreProjeto aoNavegar={setTelaAtual} />;
+        return <SobreProjeto aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Início":
       default:
-        return <Inicio aoNavegar={setTelaAtual} />;
+        return <Inicio aoNavegar={setTelaAtual} usuario={usuario} />;
     }
   }
 

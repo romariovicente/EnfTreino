@@ -1,12 +1,46 @@
 import { useState } from "react";
 import { obterOpcoesSimulacao } from "../../servicos/treinoServico";
+import { salvarRegistroEstudo } from "../../servicos/historicoService.js";
 
-export default function Simulacao() {
+export default function Simulacao({ usuario }) {
   const opcoes = obterOpcoesSimulacao();
   const [escolha, setEscolha] = useState("");
   const [confirmada, setConfirmada] = useState(false);
+  const [chaveRegistrada, setChaveRegistrada] = useState("");
+  const [statusHistorico, setStatusHistorico] = useState("");
 
   const opcaoSelecionada = opcoes.find((o) => o.id === escolha);
+
+  async function confirmarEscolha() {
+    if (!opcaoSelecionada) return;
+    setConfirmada(true);
+
+    const chaveAtual = `${opcaoSelecionada.id}-${opcaoSelecionada.correta ? "ok" : "rev"}`;
+    if (chaveRegistrada === chaveAtual) {
+      return;
+    }
+
+    if (!usuario?.uid) {
+      setStatusHistorico("Entre com sua conta Google para salvar esta simulação no histórico.");
+      return;
+    }
+
+    setStatusHistorico("Registrando simulação fictícia no histórico...");
+    try {
+      await salvarRegistroEstudo(usuario.uid, {
+        modulo: "Simulação prática",
+        topico: `Informação incompleta (Opção ${opcaoSelecionada.id})`,
+        pontuacao: opcaoSelecionada.correta ? 100 : 50,
+        observacao: opcaoSelecionada.correta
+          ? "Conduta segura demonstrativa: confirmação clara na passagem de plantão fictícia."
+          : "Revisão educativa: priorizar confirmação explícita diante de informação incompleta."
+      });
+      setChaveRegistrada(chaveAtual);
+      setStatusHistorico("Simulação fictícia salva automaticamente em Meu progresso.");
+    } catch (erro) {
+      setStatusHistorico(erro?.message || "Não foi possível salvar a simulação no histórico.");
+    }
+  }
 
   return (
     <section className="cartao">
@@ -36,6 +70,7 @@ export default function Simulacao() {
               onChange={(e) => {
                 setEscolha(e.target.value);
                 setConfirmada(false);
+                setStatusHistorico("");
               }}
             />
             <span><strong>{opcao.id}.</strong> {opcao.texto}</span>
@@ -48,7 +83,7 @@ export default function Simulacao() {
         className="botao-primario"
         style={{ marginTop: "14px" }}
         disabled={!escolha}
-        onClick={() => setConfirmada(true)}
+        onClick={confirmarEscolha}
       >
         Confirmar resposta
       </button>
@@ -60,6 +95,11 @@ export default function Simulacao() {
               ? "Boa prática educativa: confirmar pontos essenciais e pedir esclarecimentos claros reduz falhas de comunicação."
               : "Reveja a conduta: em situações de dúvida ou informação incompleta, confirmar com clareza é mais seguro do que supor."}
           </p>
+          {statusHistorico && (
+            <p style={{ marginTop: "8px", color: "var(--cor-principal)", fontWeight: 600 }}>
+              {statusHistorico}
+            </p>
+          )}
         </div>
       )}
     </section>

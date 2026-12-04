@@ -1,9 +1,29 @@
 import { useState } from "react";
+import { entrarComGoogle } from "../../servicos/authService.js";
 
-export default function Acesso({ aoNavegar, aoEntrar }) {
+export default function Acesso({ aoNavegar, aoEntrar, usuario }) {
   const [modo, setModo] = useState("entrar");
   const [email, setEmail] = useState("");
   const [mensagem, setMensagem] = useState("");
+  const [carregandoGoogle, setCarregandoGoogle] = useState(false);
+
+  async function handleEntrarComGoogle() {
+    setCarregandoGoogle(true);
+    setMensagem("");
+    try {
+      const user = await entrarComGoogle();
+      setMensagem(`Sessão Google iniciada para ${user.displayName || user.email || "estudante"}.`);
+      if (aoNavegar) {
+        aoNavegar("Meu progresso");
+      } else if (aoEntrar) {
+        aoEntrar();
+      }
+    } catch (erro) {
+      setMensagem(erro?.message || "Não foi possível concluir o login com Google.");
+    } finally {
+      setCarregandoGoogle(false);
+    }
+  }
 
   function enviarFormulario(evento) {
     evento.preventDefault();
@@ -24,7 +44,13 @@ export default function Acesso({ aoNavegar, aoEntrar }) {
       <h2>{modo === "entrar" ? "Entrar na conta" : "Criar conta"}</h2>
       <p>Acesso demonstrativo do ambiente de aprendizagem (sem dados reais de saúde).</p>
 
-      <div style={{ display: "flex", gap: "8px", marginTop: "12px", marginBottom: "14px" }}>
+      {usuario && (
+        <p style={{ marginTop: "8px", color: "var(--cor-complementar)", fontWeight: 600 }}>
+          Conta Google ativa: {usuario.displayName || usuario.email}
+        </p>
+      )}
+
+      <div style={{ display: "flex", gap: "8px", marginTop: "12px", marginBottom: "14px", flexWrap: "wrap" }}>
         <button
           type="button"
           className={["botao-atalho", modo === "entrar" ? "ativo" : ""].filter(Boolean).join(" ")}
@@ -38,6 +64,15 @@ export default function Acesso({ aoNavegar, aoEntrar }) {
           onClick={() => setModo("criar")}
         >
           Criar conta
+        </button>
+        <button
+          type="button"
+          className="botao-primario"
+          onClick={handleEntrarComGoogle}
+          disabled={carregandoGoogle}
+          style={{ backgroundColor: "var(--cor-complementar)", borderColor: "var(--cor-complementar)" }}
+        >
+          {carregandoGoogle ? "Conectando ao Google..." : "Entrar com Google"}
         </button>
       </div>
 

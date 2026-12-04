@@ -1,16 +1,41 @@
 import { useState } from "react";
 import { obterPerguntasQuestionario } from "../../servicos/treinoServico";
+import { salvarRegistroEstudo } from "../../servicos/historicoService.js";
 
-export default function Questionario() {
+export default function Questionario({ usuario }) {
   const perguntas = obterPerguntasQuestionario();
   const [indice, setIndice] = useState(0);
   const [selecionada, setSelecionada] = useState(null);
   const [acertos, setAcertos] = useState(0);
   const [concluido, setConcluido] = useState(false);
+  const [statusHistorico, setStatusHistorico] = useState("");
 
   const atual = perguntas[indice];
 
-  function avancar() {
+  async function registrarConclusao(totalAcertos, totalPerguntas) {
+    if (!usuario?.uid) {
+      setStatusHistorico("Entre com sua conta Google para salvar este resultado no histórico.");
+      return;
+    }
+
+    const pontuacaoCalculada =
+      totalPerguntas > 0 ? Math.round((totalAcertos / totalPerguntas) * 100) : 0;
+
+    setStatusHistorico("Salvando resultado fictício no histórico...");
+    try {
+      await salvarRegistroEstudo(usuario.uid, {
+        modulo: "Questionário de revisão",
+        topico: `Revisão educativa (${totalAcertos}/${totalPerguntas} acertos)`,
+        pontuacao: pontuacaoCalculada,
+        observacao: "Conclusão automática de questionário demonstrativo com dados fictícios."
+      });
+      setStatusHistorico("Resultado fictício salvo automaticamente em Meu progresso.");
+    } catch (erro) {
+      setStatusHistorico(erro?.message || "Não foi possível salvar o resultado no histórico.");
+    }
+  }
+
+  async function avancar() {
     if (selecionada === null) return;
     const proximoAcertos = selecionada === atual.correta ? acertos + 1 : acertos;
     setAcertos(proximoAcertos);
@@ -20,6 +45,7 @@ export default function Questionario() {
       setIndice(indice + 1);
     } else {
       setConcluido(true);
+      await registrarConclusao(proximoAcertos, perguntas.length);
     }
   }
 
@@ -28,6 +54,7 @@ export default function Questionario() {
     setSelecionada(null);
     setAcertos(0);
     setConcluido(false);
+    setStatusHistorico("");
   }
 
   return (
@@ -79,6 +106,11 @@ export default function Questionario() {
           <p>
             Resultado demonstrativo: você acertou <strong>{acertos}</strong> de <strong>{perguntas.length}</strong> perguntas.
           </p>
+          {statusHistorico && (
+            <p style={{ marginTop: "8px", color: "var(--cor-principal)", fontWeight: 600 }}>
+              {statusHistorico}
+            </p>
+          )}
           <button type="button" className="botao-primario" style={{ marginTop: "12px" }} onClick={reiniciar}>
             Refazer questionário
           </button>
