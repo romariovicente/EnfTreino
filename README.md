@@ -434,4 +434,4 @@ As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusi
 
 **Foco atual:** manter a versão Web estável e avançar nas etapas pendentes (expansão de testes automatizados, API/Firebase e evolução de mobile/desktop).
 
-**Importante:** este projeto tem finalidade exclusivamente educativa e utiliza dados fictícios. Não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais.
+**Importante:** este projeto tem finalidade exclusivamente educativa e utiliza dados fictícios. Não substitui aulas, supervisão docente nem protocolos clínicos ou institucionais. Consulte `documentacao/termos-de-uso.md` para os termos de uso educativos e limites de utilização.
