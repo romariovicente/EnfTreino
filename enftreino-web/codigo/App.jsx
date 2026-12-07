@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
 import { observarUsuario } from "./servicos/authService.js";
+import { salvarHistoricoEstudo } from "./servicos/historicoService.js";
 import Abertura from "./paginas/Abertura/Abertura";
 import Acesso from "./paginas/Acesso/Acesso";
 import Inicio from "./paginas/Inicio/Inicio";
@@ -12,7 +13,10 @@ import Progresso from "./paginas/Progresso/Progresso";
 import Favoritos from "./paginas/Favoritos/Favoritos";
 import Perfil from "./paginas/Perfil/Perfil";
 import SobreProjeto from "./paginas/SobreProjeto/SobreProjeto";
+import ChatIA from "./paginas/ChatIA/ChatIA.jsx";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
+
+const NOME_TELA_IA = "EnfTreino I.A";
 
 export default function App() {
   const [telaAtual, setTelaAtual] = useState("Início");
@@ -26,6 +30,12 @@ export default function App() {
     return () => cancelarEscuta();
   }, []);
 
+  const telasDisponiveis = Array.isArray(DADOS_DEMONSTRATIVOS.telas)
+    ? (DADOS_DEMONSTRATIVOS.telas.includes(NOME_TELA_IA)
+        ? DADOS_DEMONSTRATIVOS.telas
+        : [...DADOS_DEMONSTRATIVOS.telas, NOME_TELA_IA])
+    : [NOME_TELA_IA];
+
   function aoSelecionarAba(aba) {
     setAbaInferior(aba);
     if (aba === "Praticar") {
@@ -35,6 +45,13 @@ export default function App() {
     } else {
       setTelaAtual(aba);
     }
+  }
+
+  async function handleSalvarResumoHistorico(resumo) {
+    if (!usuario?.uid) {
+      throw new Error("Faça login com o Google para guardar no histórico.");
+    }
+    await salvarHistoricoEstudo(usuario.uid, resumo);
   }
 
   function renderizarTela() {
@@ -59,6 +76,14 @@ export default function App() {
         return <Perfil aoNavegar={setTelaAtual} usuario={usuario} />;
       case "Sobre o projeto":
         return <SobreProjeto aoNavegar={setTelaAtual} usuario={usuario} />;
+      case NOME_TELA_IA:
+        return (
+          <ChatIA
+            aoNavegar={setTelaAtual}
+            usuario={usuario}
+            onSalvarResumoHistorico={handleSalvarResumoHistorico}
+          />
+        );
       case "Início":
       default:
         return <Inicio aoNavegar={setTelaAtual} usuario={usuario} />;
@@ -74,7 +99,7 @@ export default function App() {
 
       <main className="container-principal">
         <div className="barra-atalhos-telas">
-          {DADOS_DEMONSTRATIVOS.telas.map((nomeTela) => (
+          {telasDisponiveis.map((nomeTela) => (
             <button
               key={nomeTela}
               type="button"
