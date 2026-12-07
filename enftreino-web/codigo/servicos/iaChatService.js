@@ -11,7 +11,7 @@ const SYSTEM_INSTRUCTION = [
 ].join(" ");
 
 const modeloEducativo = getGenerativeModel(ai, {
-  model: "gemini-2.5-flash",
+  model: "gemini-3.5-flash-lite",
   systemInstruction: SYSTEM_INSTRUCTION
 });
 
