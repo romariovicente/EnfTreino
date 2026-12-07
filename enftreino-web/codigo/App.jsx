@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
 import { observarUsuario } from "./servicos/authService.js";
-import { salvarHistoricoEstudo } from "./servicos/historicoService.js";
+import { salvarRegistroEstudo } from "./servicos/historicoService.js";
 import Abertura from "./paginas/Abertura/Abertura";
 import Acesso from "./paginas/Acesso/Acesso";
 import Inicio from "./paginas/Inicio/Inicio";
@@ -51,7 +51,7 @@ export default function App() {
     if (!usuario?.uid) {
       throw new Error("Faça login com o Google para guardar no histórico.");
     }
-    await salvarHistoricoEstudo(usuario.uid, resumo);
+    await salvarRegistroEstudo(usuario.uid, resumo);
   }
 
   function renderizarTela() {
