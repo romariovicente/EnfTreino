@@ -124,7 +124,7 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
               whiteSpace: "pre-line"
             }}
           >
-            <strong>{msg.autor === "usuario" ? "Tu" : "EnfTreino I.A"}:</strong>
+            <strong>{msg.autor === "usuario" ? "Você" : "EnfTreino I.A"}:</strong>
             <div>{msg.texto}</div>
             {msg.autor === "ia" && msg.perguntaOrigem && usuario && onSalvarResumoHistorico && (
               <div style={{ marginTop: "8px" }}>
