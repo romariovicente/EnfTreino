@@ -14,7 +14,7 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
       id: "boas-vindas",
       autor: "ia",
       texto:
-        "Olá! Sou o EnfTreino I.A. Podes pesquisar conceitos teóricos, estrutura de passagem de plantão (SBAR) e boas práticas de comunicação em cenários educativos fictícios."
+        "Olá! Sou o EnfTreino I.A. Você pode pesquisar conceitos teóricos, estrutura de passagem de plantão (SBAR) e boas práticas de comunicação em cenários educativos fictícios."
     }
   ]);
   const [carregando, setCarregando] = useState(false);
@@ -68,9 +68,9 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
         pontuacao: 50,
         observacao: itemIa.texto.slice(0, 180)
       });
-      setAvisoHistorico("Resumo educativo guardado em Meu progresso.");
+      setAvisoHistorico("Resumo educativo salvo em Meu progresso.");
     } catch {
-      setAvisoHistorico("Não foi possível guardar o resumo agora.");
+      setAvisoHistorico("Não foi possível salvar o resumo agora.");
     }
   }
 
@@ -133,7 +133,7 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
                   className="btn-secundario"
                   onClick={() => guardarNoProgresso(msg)}
                 >
-                  Guardar resumo em Meu progresso
+                  Salvar resumo em Meu progresso
                 </button>
               </div>
             )}
@@ -142,7 +142,7 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
 
         {carregando && (
           <div style={{ color: "#0f766e", fontWeight: 500 }}>
-            A consultar o EnfTreino I.A...
+            Consultando o EnfTreino I.A...
           </div>
         )}
       </div>
@@ -169,7 +169,7 @@ export default function ChatIA({ usuario, onSalvarResumoHistorico }) {
           type="text"
           value={pergunta}
           onChange={(e) => setPergunta(e.target.value)}
-          placeholder="Escreve a tua dúvida educativa sobre enfermagem ou comunicação..."
+          placeholder="Digite sua dúvida educativa sobre enfermagem ou comunicação..."
           disabled={carregando}
           style={{ flex: 1, padding: "10px 12px", borderRadius: "6px", border: "1px solid #94a3b8" }}
         />
