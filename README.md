@@ -56,6 +56,7 @@ A identidade visual aprovada pela turma será mantida em todas as telas. A inter
 | 8 | **Meu progresso** | Pontuação, atividades concluídas e desempenho do estudante. |
 | 9 | **Favoritos** | Conteúdos que o estudante salvou para consultar novamente. |
 | 10 | **Perfil** | Informações da conta e preferências do estudante. |
+| 11 | **EnfTreino I.A** | Pesquisa assistida por IA (gemini-3.5-flash-lite) para dúvidas teóricas e cenários educativos fictícios, com opção de salvar resumos em Meu progresso. |
 
 ### Navegação principal
 
@@ -81,7 +82,8 @@ A arquitetura foi planejada para permitir uma primeira versão Web e, em etapas 
 | Servidor e API | Java 21 e Spring Boot | Regras de negócio e comunicação entre a interface e os serviços. |
 | Aplicativo Android e iOS | React Native e Expo | Reutilização da lógica e criação das versões móveis. |
 | Aplicativo para computador | Electron | Empacotamento da interface para Windows, macOS e Linux. |
-| Autenticação e banco de dados | Firebase Authentication e Cloud Firestore | Acesso de usuários e armazenamento dos dados educacionais, quando integrados. |
+| Autenticação e banco de dados | Firebase Authentication e Cloud Firestore | Login com Google e armazenamento do histórico de estudos no plano Spark. |
+| Assistente educativo com IA | Firebase AI Logic (Gemini 3.5 Flash-Lite) | Apoio teórico em cenários fictícios, sem diagnóstico ou prescrição clínica. |
 | Arquivos de aprendizagem | Firebase Storage | Armazenamento de materiais, conforme necessidade e limites do serviço. |
 | Vídeo-aulas | YouTube, com vídeos não listados quando apropriado | Exibição de vídeos educativos incorporados ao aplicativo. |
 | Repositório e colaboração | Git e GitHub | Histórico de alterações, organização do código e trabalho em equipe. |
@@ -418,7 +420,7 @@ As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusi
 - [x] **Etapa 1 — Preparação do repositório:** estrutura do monorepo organizada, documentação inicial criada e repositório sincronizado.
 - [x] **Etapa 2 — Base visual:** React e Vite configurados com identidade visual em tons de azul, verde-água e branco e `theme.css` aplicado.
 - [x] **Etapa 3 — Telas educativas:** telas demonstrativas implementadas com dados fictícios e aviso educativo.
-- [x] **Etapa 4 — Navegação e interaçóes:** fluxo de navegação, filtros de favoritos, lista de verificação, simulação, questionário e tela *Sobre o projeto* alinhados.
+- [x] **Etapa 4 — Navegação e interações:** fluxo de navegação, filtros de favoritos, lista de verificação, simulação, questionário, tela *Sobre o projeto* e aba **EnfTreino I.A** alinhados em português do Brasil.
 - [x] **Etapa 5 — Conteúdo educativo:** textos, cenários fictícios, listas de verificação, questionários e avisos educativos revisados.
 - [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de `enftreino-api` (incluindo `PoliticaPrivacidadeEducativa`) e `firebase` iniciada; implementação completa de API, autenticação e persistência pendente.
 - [ ] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM, build web validado e testes unitários iniciais adicionados em web, mobile e desktop; cobertura completa de testes pendente.
