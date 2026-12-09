@@ -49,7 +49,7 @@ export default function App() {
 
   async function handleSalvarResumoHistorico(resumo) {
     if (!usuario?.uid) {
-      throw new Error("Faça login com o Google para guardar no histórico.");
+      throw new Error("Faça login com o Google para salvar no histórico.");
     }
     await salvarRegistroEstudo(usuario.uid, resumo);
   }
