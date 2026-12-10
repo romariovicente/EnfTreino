@@ -1,5 +1,6 @@
 {
   "projeto": "enftreino-demonstrativo",
   "ambiente": "educativo",
+  "diretrizIA": "Apoio teórico exclusivamente em cenários fictícios, sem dados reais de pacientes.",
   "observacao": "Configuração inicial demonstrativa sem dados reais nem segredos."
 }
