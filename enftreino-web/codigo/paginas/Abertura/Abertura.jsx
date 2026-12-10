@@ -14,7 +14,7 @@ export default function Abertura({ aoNavegar, aoAvancar }) {
         Ambiente educativo para apoiar o estudo de comunicação segura, listas de verificação, simulações fictícias e revisão de conteúdos.
       </p>
       <p className="aviso-educativo" style={{ color: "var(--texto-secundario)", marginTop: "10px" }}>
-        Ferramenta exclusivamente didática. Não substitui aulas, supervisão docente nem protocolos institucionais.
+        Este aplicativo possui finalidade exclusivamente educativa. Os exemplos utilizam personagens e dados fictícios. Não substitui aulas, supervisão docente, protocolos institucionais ou avaliação clínica.
       </p>
       <button type="button" className="botao-primario" style={{ marginTop: "16px" }} onClick={irParaAcesso}>
         Continuar para acesso

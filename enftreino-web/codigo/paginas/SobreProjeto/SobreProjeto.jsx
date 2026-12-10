@@ -6,7 +6,7 @@ export default function SobreProjeto({ aoNavegar }) {
         O EnfTreino é um protótipo educativo demonstrativo desenvolvido para apoiar o estudo de comunicação em equipe, listas de verificação, simulações fictícias e revisão de conteúdos.
       </p>
       <p className="aviso-educativo" style={{ color: "var(--texto-secundario)", marginTop: "10px" }}>
-        Ambiente exclusivamente educativo com cenários fictícios. Não substitui aulas, supervisão docente nem protocolos institucionais.
+        Este aplicativo possui finalidade exclusivamente educativa. Os exemplos utilizam personagens e dados fictícios. Não substitui aulas, supervisão docente, protocolos institucionais ou avaliação clínica.
       </p>
       {aoNavegar && (
         <button

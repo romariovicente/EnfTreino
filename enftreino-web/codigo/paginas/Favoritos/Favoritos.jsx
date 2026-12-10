@@ -35,20 +35,26 @@ export default function Favoritos() {
         ))}
       </div>
 
-      <ul style={{ listStyle: "none", marginTop: "14px", display: "grid", gap: "10px" }}>
-        {visiveis.map((item) => (
-          <li
-            key={item.id}
-            style={{
-              border: "1px solid var(--borda-suave)",
-              borderRadius: "12px",
-              padding: "12px 14px"
-            }}
-          >
-            <strong>{item.titulo}</strong> — <span style={{ color: "var(--texto-secundario)" }}>{item.categoria}</span>
-          </li>
-        ))}
-      </ul>
+      {visiveis.length === 0 ? (
+        <p style={{ marginTop: "14px", color: "var(--texto-secundario)" }}>
+          Nenhum item demonstrativo encontrado para a categoria selecionada.
+        </p>
+      ) : (
+        <ul style={{ listStyle: "none", marginTop: "14px", display: "grid", gap: "10px" }}>
+          {visiveis.map((item) => (
+            <li
+              key={item.id}
+              style={{
+                border: "1px solid var(--borda-suave)",
+                borderRadius: "12px",
+                padding: "12px 14px"
+              }}
+            >
+              <strong>{item.titulo}</strong> — <span style={{ color: "var(--texto-secundario)" }}>{item.categoria}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

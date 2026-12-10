@@ -5,24 +5,33 @@ import { entrarComGoogle, sairDaConta } from "../../servicos/authService.js";
 export default function Perfil({ aoNavegar, usuario }) {
   const { estudante, avisoEducativo } = DADOS_DEMONSTRATIVOS;
   const [statusAuth, setStatusAuth] = useState("");
+  const [carregandoAuth, setCarregandoAuth] = useState(false);
 
   async function handleGoogleLogin() {
+    if (carregandoAuth) return;
+    setCarregandoAuth(true);
     setStatusAuth("");
     try {
       await entrarComGoogle();
       setStatusAuth("Conta Google conectada com sucesso.");
     } catch (erro) {
       setStatusAuth(erro?.message || "Falha ao autenticar com Google.");
+    } finally {
+      setCarregandoAuth(false);
     }
   }
 
   async function handleSair() {
+    if (carregandoAuth) return;
+    setCarregandoAuth(true);
     setStatusAuth("");
     try {
       await sairDaConta();
       setStatusAuth("Sessão Google encerrada.");
     } catch (erro) {
       setStatusAuth(erro?.message || "Não foi possível encerrar a sessão.");
+    } finally {
+      setCarregandoAuth(false);
     }
   }
 
@@ -55,13 +64,14 @@ export default function Perfil({ aoNavegar, usuario }) {
               type="button"
               className="botao-primario"
               onClick={handleGoogleLogin}
+              disabled={carregandoAuth}
               style={{ backgroundColor: "var(--cor-complementar)", borderColor: "var(--cor-complementar)" }}
             >
-              Entrar com Google
+              {carregandoAuth ? "Conectando..." : "Entrar com Google"}
             </button>
           ) : (
-            <button type="button" className="botao-secundario" onClick={handleSair}>
-              Sair da conta
+            <button type="button" className="botao-secundario" onClick={handleSair} disabled={carregandoAuth}>
+              {carregandoAuth ? "Saindo..." : "Sair da conta"}
             </button>
           )}
         </div>
