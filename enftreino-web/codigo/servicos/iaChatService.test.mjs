@@ -43,10 +43,15 @@ test("limparMarcacaoMarkdown remove titulos, negrito e italico com asteriscos", 
   assert.equal(saida, "Metodo SBAR\nSituacao: avaliacao inicial ficticia.");
 });
 
-test("montarPromptEducativo rejeita pergunta vazia e limita historico as ultimas 6 mensagens", () => {
+test("montarPromptEducativo rejeita pergunta vazia, sem historico retorna pergunta e limita a 6 mensagens", () => {
   assert.throws(
     () => montarPromptEducativo("   "),
     /Digite uma pergunta para consultar o EnfTreino I\.A\./
+  );
+
+  assert.equal(
+    montarPromptEducativo("  O que significa SBAR?  ", []),
+    "O que significa SBAR?"
   );
 
   const historico = Array.from({ length: 8 }, (_, i) => ({
@@ -62,7 +67,9 @@ test("montarPromptEducativo rejeita pergunta vazia e limita historico as ultimas
   assert.ok(prompt.endsWith("Nova pergunta do estudante:\nComo estruturar a avaliacao?"));
 });
 
-test("traduzirErroIA mapeia codigos 429 e 401/403 para mensagens educativas em pt-BR", () => {
+test("traduzirErroIA mapeia codigos 429 e 401/403 e trata erro generico", () => {
   assert.match(traduzirErroIA(new Error("429 Too Many Requests")), /sobrecarregado/i);
   assert.match(traduzirErroIA(new Error("403 Forbidden")), /validar o acesso/i);
+  assert.equal(traduzirErroIA(new Error("Falha de rede temporaria")), "Falha de rede temporaria");
+  assert.match(traduzirErroIA(new Error("")), /Não foi possível obter uma resposta educativa/i);
 });
