@@ -71,5 +71,5 @@ test("traduzirErroIA mapeia codigos 429 e 401/403 e trata erro generico", () => 
   assert.match(traduzirErroIA(new Error("429 Too Many Requests")), /sobrecarregado/i);
   assert.match(traduzirErroIA(new Error("403 Forbidden")), /validar o acesso/i);
   assert.equal(traduzirErroIA(new Error("Falha de rede temporaria")), "Falha de rede temporaria");
-  assert.match(traduzirErroIA(new Error("")), /Não foi possível obter uma resposta educativa/i);
+  assert.match(traduzirErroIA(""), /Não foi possível obter uma resposta educativa/i);
 });
