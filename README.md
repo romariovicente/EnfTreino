@@ -159,7 +159,9 @@ enftreino/
 │   │   ├── servicos/
 │   │   ├── dados/
 │   │   ├── estilos/
+│   │   ├── navegacaoApp.js
 │   │   ├── App.jsx
+│   │   ├── App.test.mjs
 │   │   └── main.jsx
 │   ├── index.html
 │   ├── package.json
