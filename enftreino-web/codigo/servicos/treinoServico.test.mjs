@@ -6,13 +6,7 @@ import {
   OPCOES_SIMULACAO_PLANTAO,
   PERGUNTAS_QUESTIONARIO
 } from "../dados/dadosConteudo.js";
-import {
-  obterFavoritos,
-  carregarChecklistMarcado,
-  salvarChecklistMarcado,
-  calcularProgressoChecklist,
-  limparChecklistMarcado
-} from "./treinoServico.js";
+import { calcularProgressoChecklist, salvarChecklistMarcado, carregarChecklistMarcado, limparChecklistMarcado, alternarItemChecklist } from "./treinoServico.js";
 
 test("aviso educativo indica uso demonstrativo e cenários fictícios", () => {
   assert.ok(DADOS_DEMONSTRATIVOS.avisoEducativo.includes("educativo"));
