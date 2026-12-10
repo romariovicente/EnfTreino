@@ -20,3 +20,20 @@ test("seçóes e paleta em azul/verde-água/branco estão alinhadas", () => {
   assert.equal(resumo.paletaReferencia.complementar, "#14b8a6");
   assert.equal(resumo.paletaReferencia.fundo, "#f8fafc");
 });
+
+import { listarSecoesDesktop, selecionarSecaoDesktop } from "./desktopServico.js";
+
+test("listarSecoesDesktop retorna as 8 secoes demonstrativas", () => {
+  const secoes = listarSecoesDesktop();
+  assert.equal(secoes.length, 8);
+  assert.ok(secoes.includes("Simulação"));
+});
+
+test("selecionarSecaoDesktop valida secao e retorna apoio IA educativo", () => {
+  const selecionada = selecionarSecaoDesktop("Questionário");
+  assert.equal(selecionada.secaoAtiva, "Questionário");
+  assert.ok(selecionada.apoioIA?.orientacao.includes("cenários fictícios"));
+
+  const padrao = selecionarSecaoDesktop("Seção Inexistente");
+  assert.equal(padrao.secaoAtiva, "Início");
+});

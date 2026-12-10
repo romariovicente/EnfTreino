@@ -18,5 +18,9 @@ export const DADOS_DESKTOP_DEMONSTRATIVOS = {
     principal: "#0f4c5c",
     complementar: "#14b8a6",
     fundo: "#f8fafc"
+  },
+  apoioIA: {
+    titulo: "EnfTreino I.A (Apoio Teórico)",
+    orientacao: "Use apenas com cenários fictícios e dúvidas teóricas. Não substitui orientação docente nem protocolos clínicos e não deve receber dados reais de pacientes."
   }
 };
