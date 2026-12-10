@@ -17,6 +17,14 @@ import ChatIA from "./paginas/ChatIA/ChatIA.jsx";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
 
 const NOME_TELA_IA = "EnfTreino I.A";
+const ABAS_PRINCIPAIS = new Set(["Início", "Praticar", "Progresso", NOME_TELA_IA]);
+
+function mapearTelaParaAba(nomeTela) {
+  if (nomeTela === "Simulação") return "Praticar";
+  if (nomeTela === "Meu progresso") return "Progresso";
+  if (ABAS_PRINCIPAIS.has(nomeTela)) return nomeTela;
+  return null;
+}
 
 export default function App() {
   const [telaAtual, setTelaAtual] = useState("Início");
@@ -35,6 +43,14 @@ export default function App() {
         ? DADOS_DEMONSTRATIVOS.telas
         : [...DADOS_DEMONSTRATIVOS.telas, NOME_TELA_IA])
     : [NOME_TELA_IA];
+
+  function aoNavegarParaTela(nomeTela) {
+    setTelaAtual(nomeTela);
+    const abaCorrespondente = mapearTelaParaAba(nomeTela);
+    if (abaCorrespondente) {
+      setAbaInferior(abaCorrespondente);
+    }
+  }
 
   function aoSelecionarAba(aba) {
     setAbaInferior(aba);
@@ -57,36 +73,36 @@ export default function App() {
   function renderizarTela() {
     switch (telaAtual) {
       case "Abertura":
-        return <Abertura aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Abertura aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Acesso":
-        return <Acesso aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Acesso aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Comunicação na prática":
-        return <Comunicacao aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Comunicacao aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Lista de verificação":
-        return <ListaDeVerificacao aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <ListaDeVerificacao aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Simulação":
-        return <Simulacao aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Simulacao aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Questionário":
-        return <Questionario aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Questionario aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Meu progresso":
-        return <Progresso aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Progresso aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Favoritos":
-        return <Favoritos aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Favoritos aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Perfil":
-        return <Perfil aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Perfil aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case "Sobre o projeto":
-        return <SobreProjeto aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <SobreProjeto aoNavegar={aoNavegarParaTela} usuario={usuario} />;
       case NOME_TELA_IA:
         return (
           <ChatIA
-            aoNavegar={setTelaAtual}
+            aoNavegar={aoNavegarParaTela}
             usuario={usuario}
             onSalvarResumoHistorico={handleSalvarResumoHistorico}
           />
         );
       case "Início":
       default:
-        return <Inicio aoNavegar={setTelaAtual} usuario={usuario} />;
+        return <Inicio aoNavegar={aoNavegarParaTela} usuario={usuario} />;
     }
   }
 
@@ -104,7 +120,7 @@ export default function App() {
               key={nomeTela}
               type="button"
               className={["botao-atalho", telaAtual === nomeTela ? "ativo" : ""].filter(Boolean).join(" ")}
-              onClick={() => setTelaAtual(nomeTela)}
+              onClick={() => aoNavegarParaTela(nomeTela)}
             >
               {nomeTela}
             </button>
