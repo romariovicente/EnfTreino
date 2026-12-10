@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { obterConfiguracaoInicialMobile } from "./AppMobile.js";
-import { listarTelasMobile, selecionarAbaMobile } from "./mobileServico.js";
+import {
+  listarTelasMobile,
+  selecionarAbaMobile,
+  obterResumoEstudoMobile,
+  buscarTelasMobile
+} from "./mobileServico.js";
 
 test("configuração inicial mobile mantém aviso educativo e cores em azul/verde-água".replace("e", ""), () => {
   const config = obterConfiguracaoInicialMobile();
@@ -18,13 +23,12 @@ test("selecionarAbaMobile valida telas e retorna aba inicial em caso inválido",
 
   const ativa = selecionarAbaMobile("Simulação");
   assert.equal(ativa.abaAtiva, "Simulação");
+  assert.ok(ativa.avisoEducativo.includes("educativo"));
 
   const fallback = selecionarAbaMobile("Tela Inexistente");
   assert.equal(fallback.abaAtiva, "Início");
   assert.ok(fallback.avisoEducativo.includes("fictícios"));
 });
-
-import { obterResumoEstudoMobile, buscarTelasMobile } from "./mobileServico.js";
 
 test("obterResumoEstudoMobile retorna dica rapida e orientacao do EnfTreino IA", () => {
   const resumo = obterResumoEstudoMobile();
@@ -35,8 +39,11 @@ test("obterResumoEstudoMobile retorna dica rapida e orientacao do EnfTreino IA",
 
 test("buscarTelasMobile filtra telas por termo e retorna todas quando vazio", () => {
   assert.equal(buscarTelasMobile("").length, 8);
+  assert.equal(buscarTelasMobile("   ").length, 8);
   const filtradas = buscarTelasMobile("plantão");
   assert.equal(filtradas.length, 0);
   const simulacao = buscarTelasMobile("Simulação");
   assert.deepEqual(simulacao, ["Simulação"]);
+  const parcial = buscarTelasMobile("Questionário");
+  assert.deepEqual(parcial, ["Questionário"]);
 });
