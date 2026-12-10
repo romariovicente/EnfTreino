@@ -54,6 +54,8 @@ export default function Progresso({ aoNavegar, usuario }) {
         pontuacao: Number(pontuacao) || 0,
         observacao
       });
+      setTopico("");
+      setObservacao("");
       setAviso("Registro fictício salvo no histórico do Firestore.");
       await carregarHistorico(usuario.uid);
     } catch (erro) {
@@ -134,6 +136,7 @@ export default function Progresso({ aoNavegar, usuario }) {
                 type="text"
                 value={topico}
                 onChange={(e) => setTopico(e.target.value)}
+                placeholder="Ex.: Cenário fictício SBAR"
                 style={{ padding: "8px 12px", borderRadius: "10px", border: "1px solid var(--borda-suave)" }}
               />
             </label>
@@ -152,6 +155,7 @@ export default function Progresso({ aoNavegar, usuario }) {
                 type="text"
                 value={observacao}
                 onChange={(e) => setObservacao(e.target.value)}
+                placeholder="Ex.: Simulação educativa com dados fictícios."
                 style={{ padding: "8px 12px", borderRadius: "10px", border: "1px solid var(--borda-suave)" }}
               />
             </label>
