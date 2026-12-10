@@ -8,6 +8,8 @@ import {
 } from "../dados/dadosConteudo.js";
 import {
   obterFavoritos,
+  carregarChecklistMarcado,
+  salvarChecklistMarcado,
   calcularProgressoChecklist,
   limparChecklistMarcado
 } from "./treinoServico.js";
@@ -37,12 +39,19 @@ test("checklist, simulação e questionário possuem dados educativos válidos",
   assert.ok(PERGUNTAS_QUESTIONARIO.length >= 2);
 });
 
-test("calcularProgressoChecklist calcula percentual e ignora duplicatas e valores inválidos", () => {
+test("calcularProgressoChecklist calcula percentual, limita ao total e ignora duplicatas e inválidos", () => {
   const resultado = calcularProgressoChecklist(["item-1", "item-1", "", null, "item-2"], 4);
   assert.deepEqual(resultado, {
     concluidos: 2,
     total: 4,
     percentual: 50
+  });
+
+  const acimaDoTotal = calcularProgressoChecklist(["a", "b", "c", "d", "e"], 3);
+  assert.deepEqual(acimaDoTotal, {
+    concluidos: 3,
+    total: 3,
+    percentual: 100
   });
 
   const vazio = calcularProgressoChecklist([], 0);
@@ -51,6 +60,20 @@ test("calcularProgressoChecklist calcula percentual e ignora duplicatas e valore
     total: 0,
     percentual: 0
   });
+});
+
+test("salvarChecklistMarcado e carregarChecklistMarcado persistem e tratam JSON inválido", () => {
+  const memoria = new Map();
+  globalThis.localStorage = {
+    getItem: (chave) => (memoria.has(chave) ? memoria.get(chave) : null),
+    setItem: (chave, valor) => memoria.set(chave, String(valor))
+  };
+
+  salvarChecklistMarcado(["item-1", "item-2"]);
+  assert.deepEqual(carregarChecklistMarcado(), ["item-1", "item-2"]);
+
+  memoria.set("enftreino_checklist_demonstrativo", "{json-invalido");
+  assert.deepEqual(carregarChecklistMarcado(), []);
 });
 
 test("limparChecklistMarcado redefine o armazenamento demonstrativo para lista vazia", () => {
