@@ -8,11 +8,15 @@ export default function Questionario({ usuario }) {
   const [selecionada, setSelecionada] = useState(null);
   const [acertos, setAcertos] = useState(0);
   const [concluido, setConcluido] = useState(false);
+  const [salvando, setSalvando] = useState(false);
+  const [registrado, setRegistrado] = useState(false);
   const [statusHistorico, setStatusHistorico] = useState("");
 
   const atual = perguntas[indice];
 
   async function registrarConclusao(totalAcertos, totalPerguntas) {
+    if (salvando || registrado) return;
+
     if (!usuario?.uid) {
       setStatusHistorico("Entre com sua conta Google para salvar este resultado no histórico.");
       return;
@@ -21,6 +25,7 @@ export default function Questionario({ usuario }) {
     const pontuacaoCalculada =
       totalPerguntas > 0 ? Math.round((totalAcertos / totalPerguntas) * 100) : 0;
 
+    setSalvando(true);
     setStatusHistorico("Salvando resultado fictício no histórico...");
     try {
       await salvarRegistroEstudo(usuario.uid, {
@@ -29,14 +34,17 @@ export default function Questionario({ usuario }) {
         pontuacao: pontuacaoCalculada,
         observacao: "Conclusão automática de questionário demonstrativo com dados fictícios."
       });
+      setRegistrado(true);
       setStatusHistorico("Resultado fictício salvo automaticamente em Meu progresso.");
     } catch (erro) {
       setStatusHistorico(erro?.message || "Não foi possível salvar o resultado no histórico.");
+    } finally {
+      setSalvando(false);
     }
   }
 
   async function avancar() {
-    if (selecionada === null) return;
+    if (selecionada === null || salvando) return;
     const proximoAcertos = selecionada === atual.correta ? acertos + 1 : acertos;
     setAcertos(proximoAcertos);
     setSelecionada(null);
@@ -54,6 +62,8 @@ export default function Questionario({ usuario }) {
     setSelecionada(null);
     setAcertos(0);
     setConcluido(false);
+    setSalvando(false);
+    setRegistrado(false);
     setStatusHistorico("");
   }
 
@@ -95,10 +105,14 @@ export default function Questionario({ usuario }) {
             type="button"
             className="botao-primario"
             style={{ marginTop: "14px" }}
-            disabled={selecionada === null}
+            disabled={selecionada === null || salvando}
             onClick={avancar}
           >
-            {indice + 1 < perguntas.length ? "Próxima pergunta" : "Concluir questionário"}
+            {salvando
+              ? "Concluindo..."
+              : indice + 1 < perguntas.length
+                ? "Próxima pergunta"
+                : "Concluir questionário"}
           </button>
         </>
       ) : (
@@ -111,7 +125,13 @@ export default function Questionario({ usuario }) {
               {statusHistorico}
             </p>
           )}
-          <button type="button" className="botao-primario" style={{ marginTop: "12px" }} onClick={reiniciar}>
+          <button
+            type="button"
+            className="botao-primario"
+            style={{ marginTop: "12px" }}
+            disabled={salvando}
+            onClick={reiniciar}
+          >
             Refazer questionário
           </button>
         </div>
