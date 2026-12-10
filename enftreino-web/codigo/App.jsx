@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from "react";
 import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
 import { observarUsuario } from "./servicos/authService.js";
 import { salvarRegistroEstudo } from "./servicos/historicoService.js";
+import { mapearTelaParaAba, resolverTelaPorAba } from "./navegacaoApp.js";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
 
 const Abertura = lazy(() => import("./paginas/Abertura/Abertura"));
@@ -18,20 +19,8 @@ const SobreProjeto = lazy(() => import("./paginas/SobreProjeto/SobreProjeto"));
 const ChatIA = lazy(() => import("./paginas/ChatIA/ChatIA.jsx"));
 
 const NOME_TELA_IA = "EnfTreino I.A";
-const ABAS_PRINCIPAIS = new Set(["Início", "Praticar", "Progresso", NOME_TELA_IA]);
 
-export function mapearTelaParaAba(nomeTela) {
-  if (nomeTela === "Simulação") return "Praticar";
-  if (nomeTela === "Meu progresso") return "Progresso";
-  if (ABAS_PRINCIPAIS.has(nomeTela)) return nomeTela;
-  return null;
-}
-
-export function resolverTelaPorAba(aba) {
-  if (aba === "Praticar") return "Simulação";
-  if (aba === "Progresso") return "Meu progresso";
-  return aba || "Início";
-}
+export { mapearTelaParaAba, resolverTelaPorAba };
 
 export default function App() {
   const [telaAtual, setTelaAtual] = useState("Início");

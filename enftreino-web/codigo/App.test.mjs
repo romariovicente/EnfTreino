@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mapearTelaParaAba, resolverTelaPorAba } from "./App.jsx";
+import { mapearTelaParaAba, resolverTelaPorAba } from "./navegacaoApp.js";
 
 test("mapearTelaParaAba sincroniza telas principais e secundarias com a barra inferior", () => {
   assert.equal(mapearTelaParaAba("Início"), "Início");
