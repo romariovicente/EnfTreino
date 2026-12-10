@@ -88,3 +88,14 @@ test("limparChecklistMarcado redefine o armazenamento demonstrativo para lista v
   assert.deepEqual(limpado, []);
   assert.equal(memoria.get("enftreino_checklist_demonstrativo"), "[]");
 });
+test("alternarItemChecklist marca, desmarca sem mutar original e ignora itemId vazio", () => {
+  const original = ["item-1"];
+  const marcado = alternarItemChecklist(original, "item-2");
+  assert.deepEqual(original, ["item-1"]);
+  assert.deepEqual(marcado, ["item-1", "item-2"]);
+
+  const desmarcado = alternarItemChecklist(marcado, "item-1");
+  assert.deepEqual(desmarcado, ["item-2"]);
+
+  assert.deepEqual(alternarItemChecklist(marcado, ""), ["item-1", "item-2"]);
+});

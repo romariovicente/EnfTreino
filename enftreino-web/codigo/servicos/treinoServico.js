@@ -33,6 +33,17 @@ export function limparChecklistMarcado() {
   return [];
 }
 
+export function alternarItemChecklist(itensMarcados = [], itemId) {
+  const base = Array.isArray(itensMarcados) ? [...new Set(itensMarcados.filter(Boolean))] : [];
+  if (!itemId) {
+    return base;
+  }
+  if (base.includes(itemId)) {
+    return base.filter((id) => id !== itemId);
+  }
+  return [...base, itemId];
+}
+
 export function calcularProgressoChecklist(itensMarcados = [], totalItens = LISTA_VERIFICACAO_PLANTAO.length) {
   const totalValido = Number.isFinite(totalItens) && totalItens > 0 ? totalItens : 0;
   const unicosMarcados = Array.isArray(itensMarcados)
