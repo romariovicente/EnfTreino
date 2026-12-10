@@ -51,7 +51,7 @@ export const PERGUNTAS_QUESTIONARIO = [
     enunciado: "Qual atitude apoia uma comunicação mais clara durante a passagem de plantão?",
     opcoes: [
       "Confirmar os pontos principais e esclarecer dúvidas imediatamente.",
-      "Resumir sem citar pendéncias relevantes.",
+      "Resumir sem citar pendências relevantes.",
       "Assumir que tudo ficou subentendido sem perguntar."
     ],
     correta: 0

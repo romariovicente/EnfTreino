@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from "react";
+import React, { Suspense, lazy, useEffect, useState } from "react";
 import { DADOS_DEMONSTRATIVOS } from "./dados/dadosConteudo";
 import { observarUsuario } from "./servicos/authService.js";
 import { salvarRegistroEstudo } from "./servicos/historicoService.js";
-import Abertura from "./paginas/Abertura/Abertura";
-import Acesso from "./paginas/Acesso/Acesso";
-import Inicio from "./paginas/Inicio/Inicio";
-import Comunicacao from "./paginas/Comunicacao/Comunicacao";
-import ListaDeVerificacao from "./paginas/ListaDeVerificacao/ListaDeVerificacao";
-import Simulacao from "./paginas/Simulacao/Simulacao";
-import Questionario from "./paginas/Questionario/Questionario";
-import Progresso from "./paginas/Progresso/Progresso";
-import Favoritos from "./paginas/Favoritos/Favoritos";
-import Perfil from "./paginas/Perfil/Perfil";
-import SobreProjeto from "./paginas/SobreProjeto/SobreProjeto";
-import ChatIA from "./paginas/ChatIA/ChatIA.jsx";
 import NavegacaoInferior from "./componentes/NavegacaoInferior/NavegacaoInferior";
+
+const Abertura = lazy(() => import("./paginas/Abertura/Abertura"));
+const Acesso = lazy(() => import("./paginas/Acesso/Acesso"));
+const Inicio = lazy(() => import("./paginas/Inicio/Inicio"));
+const Comunicacao = lazy(() => import("./paginas/Comunicacao/Comunicacao"));
+const ListaDeVerificacao = lazy(() => import("./paginas/ListaDeVerificacao/ListaDeVerificacao"));
+const Simulacao = lazy(() => import("./paginas/Simulacao/Simulacao"));
+const Questionario = lazy(() => import("./paginas/Questionario/Questionario"));
+const Progresso = lazy(() => import("./paginas/Progresso/Progresso"));
+const Favoritos = lazy(() => import("./paginas/Favoritos/Favoritos"));
+const Perfil = lazy(() => import("./paginas/Perfil/Perfil"));
+const SobreProjeto = lazy(() => import("./paginas/SobreProjeto/SobreProjeto"));
+const ChatIA = lazy(() => import("./paginas/ChatIA/ChatIA.jsx"));
 
 const NOME_TELA_IA = "EnfTreino I.A";
 const ABAS_PRINCIPAIS = new Set(["Início", "Praticar", "Progresso", NOME_TELA_IA]);
@@ -127,7 +128,9 @@ export default function App() {
           ))}
         </div>
 
-        {renderizarTela()}
+        <Suspense fallback={<section className="cartao"><p>Carregando módulo educativo...</p></section>}>
+          {renderizarTela()}
+        </Suspense>
       </main>
 
       <NavegacaoInferior abaAtiva={abaInferior} aoSelecionar={aoSelecionarAba} />
