@@ -422,10 +422,10 @@ As etapas abaixo refletem o andamento do projeto **EnfTreino** (ambiente exclusi
 - [x] **Etapa 3 — Telas educativas:** telas demonstrativas implementadas com dados fictícios e aviso educativo.
 - [x] **Etapa 4 — Navegação e interações:** fluxo de navegação, filtros de favoritos, lista de verificação, simulação, questionário, tela *Sobre o projeto* e aba **EnfTreino I.A** alinhados em português do Brasil.
 - [x] **Etapa 5 — Conteúdo educativo:** textos, cenários fictícios, listas de verificação, questionários e avisos educativos revisados.
-- [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de `enftreino-api` (incluindo `PoliticaPrivacidadeEducativa`) e `firebase` iniciada; implementação completa de API, autenticação e persistência pendente.
-- [ ] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM, build web validado e testes unitários iniciais adicionados em web, mobile e desktop; cobertura completa de testes pendente.
-- [ ] **Etapa 8 — Versão móvel:** estrutura demonstrativa inicializada em `enftreino-mobile` com `mobileServico.js` e testes unitários; aplicação React Native/Expo ainda não implementada.
-- [ ] **Etapa 9 — Versão para computador:** estrutura, serviço demonstrativo e teste unitário preparados em `enftreino-desktop`; empacotamento Electron ainda não implementado.
+- [ ] **Etapa 6 — Servidor e banco de dados:** base demonstrativa de `enftreino-api` (incluindo busca por ID, diretriz do EnfTreino I.A e `PoliticaPrivacidadeEducativa`) e `firebase` iniciada; implementação completa de API, autenticação e persistência pendente.
+- [ ] **Etapa 7 — Segurança e testes:** revisão de privacidade (sem dados reais), padronização em UTF-8 sem BOM, build web validado e testes unitários em `node:test` adicionados para web (`treinoServico` e `iaChatService`), mobile e desktop; cobertura completa de testes pendente.
+- [ ] **Etapa 8 — Versão móvel:** estrutura demonstrativa em `enftreino-mobile` expandida com `mobileServico.js` (resumo, busca de telas e apoio IA educativo) e testes unitários; aplicação React Native/Expo ainda não implementada.
+- [ ] **Etapa 9 — Versão para computador:** estrutura, serviço demonstrativo (`desktopServico.js` com listagem, seleção e apoio IA educativo) e testes unitários preparados em `enftreino-desktop`; empacotamento Electron ainda não implementado.
 - [x] **Etapa 10 — Publicação:** versão demonstrativa Web publicada em https://romariovicente.github.io/EnfTreino/ via GitHub Actions e validada no navegador.
 
 ---
