@@ -28,6 +28,26 @@ export function salvarChecklistMarcado(itens) {
   }
 }
 
+export function limparChecklistMarcado() {
+  salvarChecklistMarcado([]);
+  return [];
+}
+
+export function calcularProgressoChecklist(itensMarcados = [], totalItens = LISTA_VERIFICACAO_PLANTAO.length) {
+  const totalValido = Number.isFinite(totalItens) && totalItens > 0 ? totalItens : 0;
+  const unicosMarcados = Array.isArray(itensMarcados)
+    ? [...new Set(itensMarcados.filter(Boolean))].length
+    : 0;
+  const concluidos = Math.min(unicosMarcados, totalValido);
+  const percentual = totalValido > 0 ? Math.round((concluidos / totalValido) * 100) : 0;
+
+  return {
+    concluidos,
+    total: totalValido,
+    percentual
+  };
+}
+
 export function obterOpcoesSimulacao() {
   return OPCOES_SIMULACAO_PLANTAO;
 }
