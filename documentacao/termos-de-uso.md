@@ -12,10 +12,11 @@ O **EnfTreino** é um projeto integrador de caráter pedagógico destinado ao es
 - É expressamente proibido inserir ou versionar dados reais de pacientes, prontuários, exames, documentos pessoais, endereços reais ou informações de saúde identificáveis.
 - É igualmente proibido enviar senhas, chaves de API, tokens, credenciais ou arquivos sensíveis ao repositório.
 
-## 3. Limites de responsabilidade clínica e académica
+## 3. Limites de responsabilidade clínica e acadêmica
 
 - Os módulos (`enftreino-web`, `enftreino-api`, `enftreino-mobile`, `enftreino-desktop` e `firebase`) têm finalidade exclusivamente educativa e demonstrativa.
-- O conteúdo não constitui prescriçã, diagnóstico, conduta assistencial nem substitui a orientação de professores, preceptores ou protocolos institucionais.
+- O conteúdo — incluindo as respostas geradas pelo assistente **EnfTreino I.A** — não constitui prescrição, diagnóstico, conduta assistencial nem substitui a orientação de professores, preceptores ou protocolos institucionais.
+- Ao utilizar o **EnfTreino I.A**, o estudante deve formular perguntas apenas sobre conceitos teóricos e casos fictícios, sem inserir dados reais de pacientes.
 
 ## 4. Uso colaborativo e padrão do repositório
 
