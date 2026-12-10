@@ -17,5 +17,9 @@ export const DADOS_MOBILE_DEMONSTRATIVOS = {
   dicaRapida: {
     titulo: "Confirmação objetiva na passagem de plantão",
     resumo: "Organize as informações essenciais por tópicos e confirme o entendimento antes de encerrar."
+  },
+  apoioIA: {
+    titulo: "EnfTreino I.A (Apoio Teórico)",
+    orientacao: "Use apenas com cenários fictícios e dúvidas teóricas. Não substitui orientação docente nem protocolos clínicos e não deve receber dados reais de pacientes."
   }
 };

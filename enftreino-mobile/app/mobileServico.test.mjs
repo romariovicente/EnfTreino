@@ -23,3 +23,20 @@ test("selecionarAbaMobile valida telas e retorna aba inicial em caso inválido",
   assert.equal(fallback.abaAtiva, "Início");
   assert.ok(fallback.avisoEducativo.includes("fictícios"));
 });
+
+import { obterResumoEstudoMobile, buscarTelasMobile } from "./mobileServico.js";
+
+test("obterResumoEstudoMobile retorna dica rapida e orientacao do EnfTreino IA", () => {
+  const resumo = obterResumoEstudoMobile();
+  assert.equal(resumo.totalTelas, 8);
+  assert.ok(resumo.dicaRapida?.titulo);
+  assert.ok(resumo.apoioIA?.orientacao.includes("cenários fictícios"));
+});
+
+test("buscarTelasMobile filtra telas por termo e retorna todas quando vazio", () => {
+  assert.equal(buscarTelasMobile("").length, 8);
+  const filtradas = buscarTelasMobile("plantão");
+  assert.equal(filtradas.length, 0);
+  const simulacao = buscarTelasMobile("Simulação");
+  assert.deepEqual(simulacao, ["Simulação"]);
+});
