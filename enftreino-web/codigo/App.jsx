@@ -20,11 +20,17 @@ const ChatIA = lazy(() => import("./paginas/ChatIA/ChatIA.jsx"));
 const NOME_TELA_IA = "EnfTreino I.A";
 const ABAS_PRINCIPAIS = new Set(["Início", "Praticar", "Progresso", NOME_TELA_IA]);
 
-function mapearTelaParaAba(nomeTela) {
+export function mapearTelaParaAba(nomeTela) {
   if (nomeTela === "Simulação") return "Praticar";
   if (nomeTela === "Meu progresso") return "Progresso";
   if (ABAS_PRINCIPAIS.has(nomeTela)) return nomeTela;
   return null;
+}
+
+export function resolverTelaPorAba(aba) {
+  if (aba === "Praticar") return "Simulação";
+  if (aba === "Progresso") return "Meu progresso";
+  return aba || "Início";
 }
 
 export default function App() {
@@ -36,7 +42,10 @@ export default function App() {
     const cancelarEscuta = observarUsuario((user) => {
       setUsuario(user);
     });
-    return () => cancelarEscuta();
+    if (typeof cancelarEscuta === "function") {
+      return () => cancelarEscuta();
+    }
+    return undefined;
   }, []);
 
   const telasDisponiveis = Array.isArray(DADOS_DEMONSTRATIVOS.telas)
@@ -55,13 +64,7 @@ export default function App() {
 
   function aoSelecionarAba(aba) {
     setAbaInferior(aba);
-    if (aba === "Praticar") {
-      setTelaAtual("Simulação");
-    } else if (aba === "Progresso") {
-      setTelaAtual("Meu progresso");
-    } else {
-      setTelaAtual(aba);
-    }
+    setTelaAtual(resolverTelaPorAba(aba));
   }
 
   async function handleSalvarResumoHistorico(resumo) {
