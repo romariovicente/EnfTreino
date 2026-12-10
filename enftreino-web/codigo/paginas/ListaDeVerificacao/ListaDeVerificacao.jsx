@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import {
+  calcularProgressoChecklist,
   carregarChecklistMarcado,
+  limparChecklistMarcado,
   obterChecklistPlantao,
   salvarChecklistMarcado
 } from "../../servicos/treinoServico";
@@ -19,11 +21,17 @@ export default function ListaDeVerificacao() {
     );
   }
 
+  function handleLimparMarcacoes() {
+    setMarcados(limparChecklistMarcado());
+  }
+
+  const progresso = calcularProgressoChecklist(marcados, itens.length);
+
   return (
     <section className="cartao">
       <h2>Lista de verificação — Passagem de plantão</h2>
       <p>
-        Conferência educativa com dados demonstrativos: <strong>{marcados.length} de {itens.length}</strong> itens marcados.
+        Conferência educativa com dados demonstrativos: <strong>{progresso.concluidos} de {progresso.total}</strong> itens marcados ({progresso.percentual}%).
       </p>
 
       <ul style={{ listStyle: "none", marginTop: "14px", display: "grid", gap: "10px" }}>
@@ -41,12 +49,12 @@ export default function ListaDeVerificacao() {
         ))}
       </ul>
 
-      {marcados.length > 0 && (
+      {progresso.concluidos > 0 && (
         <button
           type="button"
           className="botao-atalho"
           style={{ marginTop: "14px" }}
-          onClick={() => setMarcados([])}
+          onClick={handleLimparMarcacoes}
         >
           Limpar marcações
         </button>
