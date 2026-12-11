@@ -18,12 +18,12 @@ const modeloEducativo = getGenerativeModel(ai, {
 
 export function limparMarcacaoMarkdown(texto) {
   return String(texto ?? "")
-    .replace(/\x60\x60\x60[a-zA-Z0-9_-]*\n?/g, "")
-    .replace(/\x60\x60\x60/g, "")
+    .replace(/```[a-zA-Z0-9_-]*\n?/g, "")
+    .replace(/```/g, "")
     .replace(/^#{1,6}\s*/gm, "")
-    .replace(/\*\*(.*?)\*\*/g, "")
-    .replace(/\*(.*?)\*/g, "")
-    .replace(/\x60([^\x60]*)\x60/g, "")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/`([^`]*)`/g, "$1")
     .trim();
 }
 
@@ -59,11 +59,11 @@ export async function perguntarEnfTreinoIA(pergunta, historicoMensagens = []) {
 
   const contextoAnterior = historicoMensagens
     .slice(-6)
-    .map((item) => ${item.autor === "usuario" ? "Você" : "EnfTreino I.A"}: )
+    .map((item) => `${item.autor === "usuario" ? "Você" : "EnfTreino I.A"}: ${item.texto}`)
     .join("\n");
 
   const promptFinal = contextoAnterior
-    ? Contexto recente da conversa educativa:\n\n\nNova pergunta do estudante:\n
+    ? `Contexto recente da conversa educativa:\n${contextoAnterior}\n\nNova pergunta do estudante:\n${textoLimpo}`
     : textoLimpo;
 
   try {

@@ -75,7 +75,7 @@ test("traduzirErroIA mapeia codigos 429 e 401/403 e trata erro generico", () => 
 });
 test("limparMarcacaoMarkdown remove blocos de codigo e crases inline", () => {
   const crase = String.fromCharCode(96);
-  const cerca = crase + crase + crase;
+  const cerca = crase.repeat(3);
   const entrada = "### SBAR\n" + cerca + "text\nPasso 1\n" + cerca + "\nUse " + crase + "SBAR" + crase + " com **clareza**.";
   const limpo = limparMarcacaoMarkdown(entrada);
   assert.ok(!limpo.includes(cerca));
