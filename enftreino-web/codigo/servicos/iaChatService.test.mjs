@@ -3,8 +3,12 @@ import assert from "node:assert/strict";
 
 // Utilitarios espelhando as regras de limpeza e formatacao do iaChatService.js
 function limparMarcacaoMarkdown(texto) {
-  return texto
-    .replace(/^#{1,6}\s*/gm, "")
+  return String(texto ?? "")
+    .replace(/```[^\r\n]*\r?\n([\s\S]*?)```/g, "$1")
+    .replace(/```/g, "")
+    .replace(/`([^`\r\n]*)`/g, "$1")
+    .replace(/`/g, "")
+    .replace(/^#{1,6}[ \t]*/gm, "")
     .replace(/\*\*(.*?)\*\*/g, "$1")
     .replace(/\*(.*?)\*/g, "$1")
     .trim();
