@@ -16,15 +16,18 @@ const modeloEducativo = getGenerativeModel(ai, {
   systemInstruction: SYSTEM_INSTRUCTION
 });
 
-function limparMarcacaoMarkdown(texto) {
-  return texto
+export function limparMarcacaoMarkdown(texto) {
+  return String(texto ?? "")
+    .replace(/\x60\x60\x60[a-zA-Z0-9_-]*\n?/g, "")
+    .replace(/\x60\x60\x60/g, "")
     .replace(/^#{1,6}\s*/gm, "")
-    .replace(/\*\*(.*?)\*\*/g, "$1")
-    .replace(/\*(.*?)\*/g, "$1")
+    .replace(/\*\*(.*?)\*\*/g, "")
+    .replace(/\*(.*?)\*/g, "")
+    .replace(/\x60([^\x60]*)\x60/g, "")
     .trim();
 }
 
-function traduzirErroIA(erro) {
+export function traduzirErroIA(erro) {
   const mensagem = String(erro?.message || erro || "");
   if (mensagem.includes("429") || mensagem.toLowerCase().includes("overloaded")) {
     return "O serviço de IA está momentaneamente sobrecarregado. Aguarde alguns segundos e tente enviar novamente.";
@@ -56,11 +59,11 @@ export async function perguntarEnfTreinoIA(pergunta, historicoMensagens = []) {
 
   const contextoAnterior = historicoMensagens
     .slice(-6)
-    .map((item) => `${item.autor === "usuario" ? "Você" : "EnfTreino I.A"}: ${item.texto}`)
+    .map((item) => ${item.autor === "usuario" ? "Você" : "EnfTreino I.A"}: )
     .join("\n");
 
   const promptFinal = contextoAnterior
-    ? `Contexto recente da conversa educativa:\n${contextoAnterior}\n\nNova pergunta do estudante:\n${textoLimpo}`
+    ? Contexto recente da conversa educativa:\n\n\nNova pergunta do estudante:\n
     : textoLimpo;
 
   try {

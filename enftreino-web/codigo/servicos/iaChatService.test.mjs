@@ -73,3 +73,13 @@ test("traduzirErroIA mapeia codigos 429 e 401/403 e trata erro generico", () => 
   assert.equal(traduzirErroIA(new Error("Falha de rede temporaria")), "Falha de rede temporaria");
   assert.match(traduzirErroIA(""), /Não foi possível obter uma resposta educativa/i);
 });
+test("limparMarcacaoMarkdown remove blocos de codigo e crases inline", () => {
+  const crase = String.fromCharCode(96);
+  const cerca = crase + crase + crase;
+  const entrada = "### SBAR\n" + cerca + "text\nPasso 1\n" + cerca + "\nUse " + crase + "SBAR" + crase + " com **clareza**.";
+  const limpo = limparMarcacaoMarkdown(entrada);
+  assert.ok(!limpo.includes(cerca));
+  assert.ok(!limpo.includes("###"));
+  assert.ok(limpo.includes("Passo 1"));
+  assert.ok(limpo.includes("Use SBAR com clareza."));
+});
